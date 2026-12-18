@@ -2,482 +2,300 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kürbisfee Pia – Geschichten, die Kinder in Bewegung bringen</title>
-<meta name="description" content="Kürbisfee Pia: kostenlose Bewegungs-App mit Geschichten für Kinder von 4 bis 10, erdacht von Kinderphysiotherapeutin Alexandra Amersbach. Ohne Anmeldung, ohne Kosten.">
-<meta property="og:title" content="Kürbisfee Pia – Geschichten, die Kinder in Bewegung bringen">
-<meta property="og:description" content="Kostenlose Bewegungs-App mit Geschichten für Kinder von 4 bis 10. Ohne Anmeldung, ohne Kosten.">
-<meta property="og:image" content="https://kuerbisfeepia.de/bilder/vorlesetag.jpg">
-<meta property="og:url" content="https://kuerbisfeepia.de/">
-<link rel="icon" href="bilder/logo-192.png">
-<link rel="apple-touch-icon" href="https://app.kuerbisfeepia.de/kuerbisfee-apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pias Geschichten lesen</title>
+<meta name="description" content="Pias Geschichten aus dem Flüsterwald zum Vorlesen: Herbst und Winter als Bücher zum Durchblättern.">
+<link rel="icon" href="img/logo.jpg">
 <style>
-/* Schriften liegen auf dieser Seite selbst (kein Google-Server, datenschutzfreundlich) */
-@font-face{font-family:Lora;src:url(fonts/Lora-Regular.ttf);font-weight:400;font-display:swap}
-@font-face{font-family:Lora;src:url(fonts/Lora-Italic.ttf);font-style:italic;font-display:swap}
-@font-face{font-family:Lora;src:url(fonts/Lora-Bold.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:Outfit;src:url(fonts/Outfit-Regular.ttf);font-weight:400;font-display:swap}
-@font-face{font-family:Outfit;src:url(fonts/Outfit-Bold.ttf);font-weight:700;font-display:swap}
-:root{--bg:#F6F1E8;--paper:#FFFDF8;--ink:#25304A;--muted:#625B50;--line:#E6DAC5;--pumpkin:#C2652A;--pumpkin-d:#9E4E1C;--sage:#6E8A63;--sky:#DCEAF4;--night:#1F2A44}
-*{box-sizing:border-box}html{scroll-behavior:smooth}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Outfit,system-ui,sans-serif;font-size:17px;line-height:1.6}
-img{max-width:100%;display:block}
+@font-face{font-family:Lora;src:url(../fonts/Lora-Regular.ttf);font-display:swap}
+@font-face{font-family:Lora;src:url(../fonts/Lora-Italic.ttf);font-style:italic;font-display:swap}
+@font-face{font-family:Lora;src:url(../fonts/Lora-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Outfit;src:url(../fonts/Outfit-Regular.ttf);font-display:swap}
+@font-face{font-family:Outfit;src:url(../fonts/Outfit-Bold.ttf);font-weight:700;font-display:swap}
+:root{--bg:#EFE6D6;--paper:#FFFBF3;--ink:#2A2A35;--muted:#6B6458;--line:#E2D4BC;--pumpkin:#C2652A;--spine:#D9CBB2;--fs:19px}
+:root[data-night]{--bg:#1A1F2B;--paper:#262C3A;--ink:#ECE6DA;--muted:#A9A190;--line:#3A4256;--spine:#141821}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Outfit,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
-.eyebrow{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--pumpkin);font-weight:700}
-.lead{font-size:clamp(17px,2vw,19px);color:var(--muted)}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;background:var(--pumpkin);color:#fff;border:2px solid var(--pumpkin);transition:background .15s}
-.btn:hover{background:var(--pumpkin-d);border-color:var(--pumpkin-d)}
-.btn.ghost{background:transparent;color:var(--pumpkin)}.btn.ghost:hover{background:#F6E2D0}
-.btn.light{background:#fff;color:var(--night);border-color:#fff}
-/* Kopf */
-header{position:sticky;top:0;z-index:20;background:rgba(246,241,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{font-family:Lora,serif;font-weight:700;font-size:21px;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo img{width:42px;height:42px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(60,40,20,.18)}
-nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
-nav a{text-decoration:none;font-weight:600;font-size:15.5px}nav a:hover{color:var(--pumpkin)}
-@media(max-width:980px){nav ul{gap:14px}nav a{font-size:14.5px}.logo span{display:none}}@media(max-width:760px){nav li.opt{display:none}}
-@media(max-width:520px){nav ul{gap:11px}nav a{font-size:13.5px}}@media(max-width:400px){nav ul{gap:8px}nav a{font-size:12.5px}.logo img{width:36px;height:36px}}
-/* Hero */
-.hero{position:relative;min-height:min(86vh,720px);display:flex;align-items:center;color:var(--ink);background:#F3EBDD;overflow:hidden}
-.hero .bgimg{display:none}
-.hero:after{content:"";position:absolute;top:0;bottom:0;right:0;width:min(62%,820px);background:url(bilder/hero.jpg) center 28%/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
-.hero .wrap{position:relative;z-index:1;padding-bottom:64px;padding-top:64px;width:100%}
-.hero h1{font-size:clamp(36px,5.4vw,60px);max-width:14ch}
-.hero p{font-size:clamp(17px,2.1vw,20px);max-width:40ch;margin:14px 0 24px;color:var(--muted)}
-.hero .chips span{background:rgba(255,255,255,.7);border-color:var(--line);color:var(--ink)}
-@media(max-width:820px){.hero{display:block;min-height:0}.hero:after{display:none}.hero .bgimg{display:block;width:100%;aspect-ratio:1/0.85;object-fit:cover;object-position:center 30%}.hero .wrap{padding-top:28px;padding-bottom:44px}}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chips span{font-size:14px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px}
-/* Bereiche */
-section{padding:84px 0}
-.intro{text-align:center;max-width:720px;margin:0 auto 40px}
-.intro .lead{margin-top:12px}
-.paths{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media(max-width:900px){.paths{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.paths{grid-template-columns:1fr}}
-.path{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s}
-.path:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(60,40,20,.10)}
-.path .ic{width:46px;height:46px;border-radius:14px;background:#F6E2D0;display:grid;place-items:center}
-.path .ic svg{width:26px;height:26px;stroke:var(--pumpkin);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.path p{margin:0;color:var(--muted);font-size:15.5px}.path .more{margin-top:auto;font-weight:700;color:var(--pumpkin);font-size:15px}
-.split{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-@media(max-width:860px){.split{grid-template-columns:1fr;gap:32px}}
-.split.rev>div:first-child{order:2}@media(max-width:860px){.split.rev>div:first-child{order:0}}
-ul.check{list-style:none;padding:0;margin:20px 0 26px;display:flex;flex-direction:column;gap:10px}
-ul.check li{padding-left:30px;position:relative}
-ul.check li:before{content:"";position:absolute;left:2px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--sage);box-shadow:inset 0 0 0 4px #E3EDD8}
-.phone{width:min(300px,78%);margin:0 auto;border-radius:38px;border:10px solid #1E2433;box-shadow:0 24px 60px rgba(30,30,50,.25);overflow:hidden;background:#fff}
-.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.book{text-align:center}@media(max-width:700px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}}.tag{white-space:normal}.books.small{grid-template-columns:repeat(4,minmax(0,1fr))}.books.small img{aspect-ratio:600/857;object-fit:cover;width:100%}.books.small h3{font-size:18px}@media(max-width:700px){.books.small{grid-template-columns:repeat(2,minmax(0,1fr))}}.book img{border-radius:10px;box-shadow:0 14px 30px rgba(60,40,20,.18);margin-bottom:12px}
-.book small{display:block;color:var(--muted);font-size:14px}
-.book.soon img{filter:saturate(.6);opacity:.8}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#E3EDD8;color:#4E7A3A;margin-bottom:4px}.tag.soon{background:#F5EACB;color:#8A6A1E}
-.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-@media(max-width:820px){.ex-grid{grid-template-columns:1fr}}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.card p{margin:0;color:var(--muted);font-size:15.5px}.card .links{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-.card .links a{font-weight:600;color:var(--pumpkin);text-decoration:none}.card .links a:hover{text-decoration:underline}
-.world img{border-radius:18px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(60,40,20,.10)}
-.figures{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:10px}
-.figures figure{margin:0;text-align:center;width:96px}.figures img{width:84px;height:84px;border-radius:50%;margin:0 auto 6px;border:3px solid #fff;box-shadow:0 4px 12px rgba(60,40,20,.15)}
-.figures figcaption{font-size:13.5px;line-height:1.3}.figures small{display:block;color:var(--muted)}
-.ev{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px}
-@media(max-width:860px){.ev{grid-template-columns:1fr;gap:24px;padding:18px}}
-.ev img{border-radius:16px}
-.facts{list-style:none;padding:0;margin:16px 0 18px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px}
-.facts dt{font-weight:700;color:var(--pumpkin)}.facts dd{margin:0}
-.ev .note{font-size:14.5px;color:var(--muted);margin-top:12px}
-.dl{margin-top:18px;background:#F6E2D0;border-radius:16px;padding:16px 18px}
-.dl.wl{background:#EEF1E4}.dl h3{font-size:19px;margin-bottom:4px}.dl p{margin:0 0 10px;color:var(--ink);font-size:15.5px}
-.shop{background:var(--night);color:#F3EEE6}
-.shop .lead{color:#C9CFDC}.shop .eyebrow{color:#F6C9A0}
-.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
-@media(max-width:760px){.shop-grid{grid-template-columns:1fr}}
-.shop-card{background:#2A3757;border:1px solid #3B4A70;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px}
-.shop-card p{margin:0;color:#C9CFDC}.shop-card ul{margin:4px 0 10px;padding-left:20px;color:#E3E7EF}.shop-card .btn{align-self:flex-start;margin-top:auto}
-.me img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;width:100%;max-width:420px}
-.quote{font-family:Lora,serif;font-style:italic;font-size:21px;border-left:4px solid var(--pumpkin);padding-left:16px;margin:20px 0}
-footer{background:#EDE4D3;padding:40px 0;font-size:15px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between}
-footer a{color:var(--ink);text-decoration:none;font-weight:600}footer a:hover{color:var(--pumpkin)}
-footer button{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;cursor:pointer}footer button:hover{color:var(--pumpkin)}
-.fl{display:flex;flex-wrap:wrap;gap:8px 18px}
-dialog{max-width:720px;width:calc(100% - 32px);border:0;border-radius:18px;padding:0;background:var(--paper);color:var(--ink)}
-dialog::backdrop{background:rgba(20,20,30,.55)}
-dialog .in{padding:26px 26px 30px;max-height:80vh;overflow:auto;font-size:15.5px}
-dialog .in h2{font-size:26px;margin-bottom:8px}dialog .in h3,dialog .in h4{font-size:18px;margin:18px 0 6px}dialog .in p{margin:6px 0}
-dialog .x{position:sticky;top:0;display:flex;justify-content:flex-end;padding:10px 12px 0;background:var(--paper)}
-dialog .x button{font:inherit;font-weight:700;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
-:focus-visible{outline:3px solid var(--pumpkin);outline-offset:3px}
-/* Praxis-Leiste */
-.praxisbar{background:var(--night);color:#E9ECF3;font-size:14px;text-align:center;padding:7px 16px}
-.praxisbar a{color:#F6C9A0;font-weight:700;text-decoration:none;white-space:nowrap}.praxisbar a:hover{text-decoration:underline}
-/* Neu-Hinweis */
-.neu{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 6px;text-decoration:none;font-size:15px;font-weight:600;box-shadow:0 4px 14px rgba(60,40,20,.08)}
-.neu b{background:var(--sage);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.neu:hover{color:var(--pumpkin)}
-/* Featured Buch */
-.feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px;margin-bottom:50px}
-.feature img{border-radius:14px;box-shadow:0 14px 30px rgba(60,40,20,.18);max-width:340px;width:100%;margin:0 auto}
-@media(max-width:820px){.feature{grid-template-columns:1fr;gap:22px;padding:20px}}
-/* Events */
-.evlist{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
-.evitem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
-.evdate{background:#F6E2D0;color:var(--pumpkin-d);border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;line-height:1.15;min-width:64px}
-.evdate small{display:block;font-size:12px;font-weight:600}
-.evitem h3{font-size:20px}.evitem p{margin:4px 0 0;color:var(--muted);font-size:15.5px}
-.evitem a{color:var(--pumpkin);font-weight:700}
-.ev2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}@media(max-width:760px){.ev2{grid-template-columns:1fr}}
-.ev2 .dl{margin-top:0}
-/* Schatzkiste */
-.shop-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){.shop-grid.three{grid-template-columns:1fr}}
-.shop-card img{border-radius:12px;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;background:#fff}
-.shop-card .free{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#E3EDD8;color:#4E7A3A;border-radius:999px;padding:3px 10px}
-.shop-card .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-.shop-card .btn.ghostl{background:transparent;color:#fff;border-color:#8C99BA}.shop-card .btn.ghostl:hover{background:#34426A}
-.merch{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:center;background:#2A3757;border:1px solid #3B4A70;border-radius:20px;padding:26px;margin-top:18px}
-.merch p{margin:6px 0 0;color:#C9CFDC}@media(max-width:760px){.merch{grid-template-columns:1fr}}
-.news{margin-top:18px;border:1.5px dashed #5A6A92;border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
-.news p{margin:4px 0 0;color:#C9CFDC;max-width:62ch}
-.smallprint{font-size:13.5px;color:#AEB6C8;margin-top:14px;text-align:center}
-/* Praxis */
-.praxis{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
-@media(max-width:860px){.praxis{grid-template-columns:1fr;gap:22px}}
-.praxis .box{background:#EEF1E4;border-radius:20px;padding:24px}
-.praxis .box p{margin:0 0 8px}
-/* Ohne Gewinn + Mitmachen */
-.np{background:#F6E2D0;border-radius:18px;padding:18px 20px;margin:22px 0}
-.np h3{font-size:20px;margin-bottom:6px}.np p{margin:0 0 8px;font-size:16px}.np p:last-child{margin:0}
-.helpers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
-@media(max-width:980px){.helpers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.helpers{grid-template-columns:1fr}}
-.helper{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.helper.star{border:2px solid var(--pumpkin);background:#FFF7EE}
-.helper p{margin:0;color:var(--muted);font-size:15.5px}
-.helper .tag{align-self:flex-start}
-.helper a{margin-top:auto;font-weight:700;color:var(--pumpkin);text-decoration:none}.helper a:hover{text-decoration:underline}
-/* Kontakt */
-.kontakt{max-width:720px;margin:0 auto}
-form.kf{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
-.kf label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:15px}
-.kf input,.kf select,.kf textarea{font:inherit;font-weight:400;font-size:16px;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%}
-.kf textarea{min-height:130px;resize:vertical}
-.kf .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.kf .two{grid-template-columns:1fr}}
-.kf .check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:14.5px;color:var(--muted)}
-.kf .check input{width:20px;height:20px;flex:none;margin-top:2px}
-.kf .evf{display:flex;flex-direction:column;gap:14px;border-left:4px solid #F6E2D0;padding-left:14px}
-.kf .hp{position:absolute;left:-9999px}
-.kf .msg{border-radius:12px;padding:12px 14px;font-size:15.5px}
-.kf .msg.ok{background:#E3EDD8;color:#35552A}.kf .msg.err{background:#F6DCD4;color:#7A2E1D}
-.kf button{align-self:flex-start;cursor:pointer;font:inherit}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.top{display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left)) 10px max(16px,env(safe-area-inset-right));min-height:58px}
+.top .home{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Lora,serif;font-weight:700;font-size:18px;margin-right:auto;min-width:0}
+.top .home img{width:36px;height:36px;border-radius:50%;flex:none}
+.top .home span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.tb.on{background:var(--pumpkin);border-color:var(--pumpkin);color:#fff}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:none;padding:7px 11px;font-weight:700;font-size:13.5px}.seg button.on{background:var(--pumpkin);color:#fff}
+/* Regal */
+.shelf{max-width:1000px;margin:0 auto;padding:20px 16px 60px;text-align:center}
+.shelf h1{font-family:Lora,serif;font-size:clamp(30px,5vw,44px);margin:6px 0 8px}
+.shelf .lead{color:var(--muted);max-width:56ch;margin:0 auto 30px;font-size:17px;line-height:1.55}
+.covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:700px){.covers{grid-template-columns:repeat(2,minmax(0,1fr))}.covers:not(.two) .soon{grid-column:1/-1;max-width:50%;margin:0 auto}}
+.row{font-family:Lora,serif;font-size:24px;margin:40px 0 18px;text-align:left}.covers.two{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:700px){.covers.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cv{border:0;background:none;padding:0;text-align:center}
+.cv img{width:100%;aspect-ratio:600/857;object-fit:cover;border-radius:6px 12px 12px 6px;box-shadow:0 14px 30px rgba(50,35,20,.25),inset 0 0 0 1px rgba(0,0,0,.05);transition:transform .2s;display:block}
+.cv:hover img{transform:translateY(-4px) rotate(-1deg)}
+.cv b{display:block;font-family:Lora,serif;font-size:20px;margin-top:12px}.cv small{color:var(--muted);font-size:14px}
+.cv.soon img{filter:saturate(.5);opacity:.75}.cv.soon{cursor:default}.cv.soon:hover img{transform:none}
+/* Inhaltsverzeichnis */
+.toc{max-width:760px;margin:0 auto;padding:10px 16px 60px}
+.toc .head{display:flex;gap:22px;align-items:center;margin-bottom:20px}
+.toc .head img{width:130px;border-radius:4px 10px 10px 4px;box-shadow:0 10px 24px rgba(50,35,20,.22);flex:none}
+.toc h1{font-family:Lora,serif;font-size:clamp(26px,4.5vw,38px);margin:0 0 6px}
+.toc .head p{margin:0;color:var(--muted);line-height:1.5}
+.hint{background:#F6E2D0;color:#5A3416;border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px;line-height:1.5}
+:root[data-night] .hint{background:#3A2A1F;color:#F3D9C3}
+.list{display:flex;flex-direction:column;gap:8px}
+.ch{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ch:hover{border-color:var(--pumpkin)}
+.ch .n{flex:none;width:34px;height:34px;border-radius:50%;background:#F6E2D0;color:var(--pumpkin);font-weight:700;display:grid;place-items:center}
+:root[data-night] .ch .n{background:#3A2A1F}
+.ch .tx{flex:1;min-width:0}.ch b{display:block;font-family:Lora,serif;font-size:17.5px}.ch small{color:var(--muted);font-size:14px}
+.ch .now{flex:none;font-size:11.5px;font-weight:700;background:var(--pumpkin);color:#fff;border-radius:999px;padding:3px 9px}
+/* Buch */
+.reader{position:fixed;inset:58px 0 0 0;display:flex;flex-direction:column;align-items:center;padding:6px 12px max(12px,env(safe-area-inset-bottom))}
+.book{position:relative;flex:1;width:100%;max-width:1180px;display:flex;align-items:stretch;justify-content:center;min-height:0}
+.pagebox{position:relative;background:var(--paper);border-radius:6px;box-shadow:0 18px 40px rgba(50,35,20,.22),0 0 0 1px var(--line);overflow:hidden;height:100%;width:100%}
+.pagebox.two:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:36px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(120,90,50,.13) 45%,rgba(120,90,50,.2) 50%,rgba(120,90,50,.13) 55%,transparent);pointer-events:none}
+.flow{position:absolute;top:0;left:0;height:100%;column-fill:auto;font-family:Lora,Georgia,serif;font-size:var(--fs);line-height:1.62;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.flow.noanim{transition:none}
+.flow h2{font-family:Lora,serif;font-size:1.65em;line-height:1.15;margin:0 0 .2em;break-after:avoid}
+.flow .kick{font-family:Outfit,sans-serif;font-size:.68em;letter-spacing:.18em;text-transform:uppercase;color:var(--pumpkin);font-weight:700;margin:0 0 .5em;break-after:avoid}
+.flow .sub{font-style:italic;color:var(--muted);margin:0 0 1em}
+.flow h4,.flow h3{font-family:Lora,serif;font-size:1.12em;margin:1.1em 0 .4em;break-after:avoid}
+.flow p{margin:0 0 .75em;text-align:justify;hyphens:auto;-webkit-hyphens:auto;orphans:2;widows:2}
+.flow p.sep{text-align:center;color:var(--muted);letter-spacing:.4em}
+.flow figure{margin:0 0 1em;break-inside:avoid;text-align:center}
+.flow figure img{max-width:100%;max-height:calc(var(--ph) * .62);border-radius:10px;display:inline-block}
+.flow .scene{break-inside:avoid}.flow .scene figure img{max-height:calc(var(--ph) * .36)}
+.flow .mit{margin:0 0 .9em;background:#F6E2D0;border-radius:12px;padding:.6em .8em;text-align:left;font-family:Outfit,sans-serif;font-size:.86em;break-inside:avoid}
+:root[data-night] .flow .mit{background:#3A2A1F}
+.flow .end{font-family:Outfit,sans-serif;font-size:.8em;color:var(--muted);text-align:center;margin-top:1.4em;break-inside:avoid}
+.flow .end b{color:var(--pumpkin)}
+.nav{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:10px;width:100%;max-width:1180px}
+.nav .pg{font-size:14px;color:var(--muted);min-width:120px;text-align:center;font-variant-numeric:tabular-nums}
+.arrow{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);display:grid;place-items:center;font-size:20px;font-weight:700}
+.arrow:disabled{opacity:.35;cursor:default}
+.tap{position:absolute;top:0;bottom:0;width:18%;z-index:2;background:none;border:0}
+.tap.l{left:0}.tap.r{right:0}
+.ttl{font-size:13.5px;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+@media(max-width:560px){.top .tb.fsz{display:none}.nav .pg{min-width:90px}.top .ttl{display:none}.toc .head{flex-direction:column;align-items:flex-start;gap:14px}.toc .head img{width:110px}}
+.flow h3.chap{text-align:center}
+@media(max-width:560px){.flow p{text-align:left}}
+:focus-visible{outline:3px solid var(--pumpkin);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.flow{transition:none}}
+
+/* ===== Magisches Geschichtenbuch ===== */
+.mgbooks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 14px}
+.mgbooks.one{grid-template-columns:1fr;max-width:240px;margin-left:auto;margin-right:auto}
+.mgpick{border:0;padding:12px 10px 12px;border-radius:18px;cursor:pointer;text-align:center;color:#F6DFA0;
+ background:radial-gradient(120% 90% at 50% 0%,#2B4A72 0%,#152A45 70%,#0D1C30 100%);box-shadow:0 8px 20px rgba(13,28,48,.28);font-family:inherit}
+.mgpick .mgmini{position:relative;width:74%;aspect-ratio:5/7;margin:2px auto 10px;border-radius:3px 9px 9px 3px;
+ background:radial-gradient(130% 90% at 30% 20%,#2F5E8C 0%,#1C3A5E 45%,#10243D 100%);box-shadow:inset 0 0 0 1.5px #E2B862,inset 0 0 0 5px #1C3A5E,inset 0 0 0 6px rgba(226,184,98,.5),0 10px 18px rgba(0,0,0,.45);animation:mgfloat 4s ease-in-out infinite}
+.mgpick:nth-child(2) .mgmini{animation-delay:-2s}
+.mgpick .mgmini img{position:absolute;left:50%;top:50%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #E2B862,0 0 14px rgba(246,200,100,.45)}
+.mgpick b{display:block;font:600 1.05rem/1.2 Georgia,serif;color:#F6DFA0}
+.mgpick small{display:block;margin-top:3px;font-size:.78rem;color:#cfd8e3;line-height:1.3}
+@keyframes mgfloat{50%{transform:translateY(-5px)}}
+#mgintro{position:fixed;inset:0;z-index:260;overflow:hidden;background:radial-gradient(120% 70% at 50% 10%,#2B4A72 0%,#152A45 55%,#0D1C30 100%);transition:opacity .6s}
+#mgintro.fade{opacity:0;pointer-events:none}
+#mgintro .mgstars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:mgtw 3s ease-in-out infinite}
+@keyframes mgtw{50%{opacity:.15}}
+#mgintro .mgclose{position:absolute;left:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:5;border:0;border-radius:12px;width:42px;height:40px;background:rgba(255,255,255,.12);color:#fff;font:700 1rem Outfit,sans-serif;cursor:pointer}
+#mgintro .mgstage{position:absolute;inset:0;perspective:1600px}
+#mgintro .mghint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 46px);text-align:center;color:#F6DFA0;font:600 1.05rem Georgia,serif;animation:mgpulse 2s ease-in-out infinite}
+@keyframes mgpulse{50%{opacity:.45}}
+.mgbook{position:absolute;left:50%;top:47%;width:270px;height:378px;margin:-189px 0 0 -135px;transform-style:preserve-3d;cursor:pointer;animation:mgfloat2 4s ease-in-out infinite;transition:width 1s,height 1s,margin 1s}
+@keyframes mgfloat2{50%{transform:translateY(-8px) rotateX(4deg)}}
+.mgbook.open{animation:none;width:min(90vw,380px);height:min(128vw,540px);margin:calc(min(128vw,540px)/-2) 0 0 calc(min(90vw,380px)/-2);cursor:default}
+.mgbook .mgbase,.mgbook .mgcover,.mgbook .mgflip,.mgbook .mgfirst{position:absolute;inset:0;border-radius:4px 14px 14px 4px;transform-origin:left center;backface-visibility:hidden}
+.mgbook .mgbase{background:#FBF3E2;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 40px rgba(160,120,60,.18)}
+.mgbook .mgbase::before{content:"";position:absolute;right:-6px;top:6px;bottom:6px;width:8px;border-radius:0 6px 6px 0;background:repeating-linear-gradient(90deg,#efe3c8 0 1px,#d9c8a4 1px 2px)}
+.mgbook .mgfirst{background:#FBF3E2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;opacity:0;transition:opacity .5s}
+.mgbook .mgfirst.show{opacity:1}
+.mgfirst .mgeye{font:800 .72rem Outfit,sans-serif;letter-spacing:2px;color:#E8943A;text-transform:uppercase}
+.mgfirst h2{font:600 1.9rem/1.15 Georgia,serif;margin:8px 0 14px;color:#2A3B52}
+.mgfirst img{width:88%;border-radius:12px;box-shadow:0 8px 20px rgba(80,50,10,.18)}
+.mgbook .mgcover{z-index:9;transition:transform 1.3s cubic-bezier(.45,.05,.3,1);background:radial-gradient(130% 90% at 30% 20%,#2F5E8C 0%,#1C3A5E 45%,#10243D 100%);box-shadow:inset 0 0 0 2px #0b1a2c,inset 6px 0 14px rgba(0,0,0,.45),0 26px 50px rgba(0,0,0,.5)}
+.mgbook.open .mgcover{transform:rotateY(-170deg)}
+.mgcover .mgframe{position:absolute;inset:14px;border:2px solid #E2B862;border-radius:4px 10px 10px 4px;box-shadow:inset 0 0 0 6px rgba(226,184,98,.45)}
+.mgcover .mgcorner{position:absolute;width:42px;height:42px}
+.mgcover .mgcorner svg{width:100%;height:100%;display:block}
+.mgcover .k1{left:8px;top:8px}.mgcover .k2{right:8px;top:8px;transform:scaleX(-1)}.mgcover .k3{left:8px;bottom:8px;transform:scaleY(-1)}.mgcover .k4{right:8px;bottom:8px;transform:scale(-1)}
+.mgcover .mgt{position:absolute;left:0;right:0;top:38px;text-align:center;color:#F6DFA0;font:600 1.5rem/1.15 Georgia,serif;text-shadow:0 1px 0 #6b4b14,0 0 18px rgba(246,200,100,.35);padding:0 32px}
+.mgcover .mgt small{display:block;font:italic .88rem Georgia,serif;color:#E2B862;margin-top:6px;letter-spacing:.5px}
+.mgcover .mgmed{position:absolute;left:50%;top:150px;width:140px;height:140px;margin-left:-70px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #E2B862,0 0 0 7px #1C3A5E,0 0 0 8px rgba(226,184,98,.6),0 0 40px rgba(246,200,100,.4)}
+.mgcover .mgmed img{width:100%;height:100%;object-fit:cover}
+.mgcover .mgw{position:absolute;left:0;right:0;bottom:32px;text-align:center;color:#E2B862;font:.82rem Georgia,serif;letter-spacing:2px}
+.mgcover .mgspine{position:absolute;left:0;top:0;bottom:0;width:16px;border-radius:4px 0 0 4px;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.08) 60%,rgba(0,0,0,.2))}
+.mgbook .mgflip{background:linear-gradient(90deg,#efe2c4,#FBF3E2 12%);z-index:8;transition:transform .7s cubic-bezier(.45,.05,.3,1);box-shadow:inset 8px 0 18px rgba(120,90,40,.15)}
+.mgbook .mgflip.turned{transform:rotateY(-172deg)}
+.mgspark{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFE7A8;box-shadow:0 0 10px 3px rgba(255,210,120,.9);pointer-events:none;z-index:20}
+
+.mmgo2{clear:both;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 0;border:0;border-radius:999px;padding:10px 12px;background:#E8943A;color:#fff;font:700 15px Outfit,sans-serif;box-shadow:0 4px 0 #B8661F;cursor:pointer;break-inside:avoid}
+.mmgo2.done{background:#6FA35A;box-shadow:0 4px 0 #4C7A3B}
+.bkfunk{position:fixed;right:12px;bottom:14px;z-index:50;display:flex;align-items:center;gap:6px;background:#1C3A5E;border-radius:999px;padding:3px 12px 3px 3px;color:#F6DFA0;font:700 14px Outfit,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.bkfunk img{width:34px;height:34px;border-radius:50%;object-fit:cover;filter:saturate(.7) brightness(.85);transition:filter .6s,box-shadow .6s}
+.bkfunk.glow img{filter:saturate(1.1) brightness(1.08);box-shadow:0 0 0 3px rgba(246,223,160,.6),0 0 26px 8px rgba(246,200,100,.75)}
+.mgtoast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#FBF3E2;color:#3A2E22;border-radius:14px;padding:10px 16px;font:700 14px Outfit,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:400;white-space:nowrap}
 </style>
 </head>
 <body>
-<div class="praxisbar">Pia stammt aus der Kinderphysiotherapie der Praxis Humaneo in Bad Homburg. <a href="https://humaneo-praxis.de/kinder-kleinkinder.html" rel="noopener">Zur Praxis</a></div>
-<header><div class="wrap">
- <a class="logo" href="#top"><img src="bilder/logo.jpg" alt=""><span>Kürbisfee Pia</span></a>
- <nav aria-label="Hauptmenü"><ul><li><a href="#app">App</a></li><li><a href="#buch">Geschichten</a></li><li><a href="#schatzkiste">Schatzkiste</a></li><li><a href="#events">Events</a></li><li class="opt"><a href="#uebungen">Übungen</a></li><li class="opt"><a href="#ueber">Über uns</a></li><li class="opt"><a href="#mitmachen">Mitmachen</a></li><li><a href="#kontakt">Kontakt</a></li></ul></nav>
-</div></header>
-
-<main id="top">
-<section class="hero" style="padding:0"><img class="bgimg" src="bilder/hero.jpg" alt="Pia meditiert vor ihrem Kürbishaus, neben ihr schläft Hazel"><div class="wrap">
- <div class="eyebrow">Von einer Kinderphysiotherapeutin erdacht</div>
- <h1>Geschichten, die Kinder in Bewegung bringen</h1>
- <p>Mit Kürbisfee Pia durch das Jahr im Flüsterwald: jede Woche ein neues Kapitel zum Vorlesen und kurze Übungen für Kraft, Gleichgewicht und Körpergefühl.</p>
- <div class="cta"><a class="btn" href="https://app.kuerbisfeepia.de/">App kostenlos öffnen</a><a class="btn ghost" href="#wege">Was ist Kürbisfee Pia?</a></div>
- <a class="neu" href="buch/ranas-geheimer-schatz/"><b>Neu</b>Ranas geheimer Schatz: kostenlose Mitmachgeschichte ab 3</a>
- <div class="chips"><span>Für Kinder von 4 bis 10</span><span>Ohne Anmeldung</span><span>Ohne Kosten</span><span>Ohne Werbung</span></div>
-</div></section>
-
-<section id="wege"><div class="wrap">
- <div class="intro"><div class="eyebrow">Willkommen im Flüsterwald</div><h2>Vier Wege zu Pia</h2>
- <p class="lead">Für Kinder von 4 bis 10, und für alle älteren, die noch einen Funken Magie im Herzen tragen.</p></div>
- <div class="paths">
-  <a class="path" href="#app"><span class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span><h3>Die kostenlose App</h3><p>Tägliches Training mit Timer, magischem Zauberpfad, Urkunden und Wochengeschichte.</p><span class="more">Zur App</span></a>
-  <a class="path" href="#buch"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0z"/><path d="M21 5.5c-3-1.5-6-1.5-9 0v14c3-1.5 6-1.5 9 0z"/></svg></span><h3>Das Online-Buch</h3><p>Pias Geschichten aus Herbst und Winter zum Durchblättern und Vorlesen.</p><span class="more">Zu den Geschichten</span></a>
-  <a class="path" href="#uebungen"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M7 10l5-1 5 1M9 21l3-8 3 8"/></svg></span><h3>Die Übungen</h3><p>Übung der Woche, Mitmachgeschichten und Material zum Ausdrucken.</p><span class="more">Zu den Übungen</span></a>
-  <a class="path" href="#schatzkiste"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M3.5 13h17M12 13v3M5 9c0-3 3-5 7-5s7 2 7 5"/></svg></span><h3>Pias Schatzkiste</h3><p>Kostenlose Mitmachgeschichte, Winterpaket zum Ausdrucken und das Krafttier-Faltbüchlein.</p><span class="more">Zur Schatzkiste</span></a>
- </div>
-</div></section>
-
-<section id="events" class="alt"><div class="wrap">
- <div class="intro"><div class="eyebrow">Events</div><h2>Bewegte Events für Kinder</h2>
- <p class="lead">Bewegtes Vorlesen mit Kürbisfee Pia und andere Kinder-Events rund um Bad Homburg, bei denen Kinder in Bewegung kommen.</p></div>
- <div id="evList" class="evlist"></div>
- <div class="ev">
-  <img src="bilder/vorlesetag.jpg" alt="Pia und Füchsin Rana springen gemeinsam über einen Baumstamm" loading="lazy">
-  <div>
-   <span class="tag">Rückblick · Bundesweiter Vorlesetag 2026</span>
-   <h3 style="font-size:28px;margin-top:6px">Ranas geheimer Schatz</h3>
-   <p style="margin:10px 0 0">Zum Bundesweiten Vorlesetag haben wir in der Praxis Humaneo gemeinsam gelesen, gesungen und uns bewegt. Füchsin Rana glaubt, im Flüsterwald einen glitzernden Schatz gefunden zu haben, doch dann geht es ihr gar nicht gut, und Kürbisfee Pia braucht dringend Hilfe.</p>
-   <p style="margin:10px 0 18px">Jetzt gibt es die Geschichte für alle: kostenlos zum Online-Lesen und als Winterpaket zum Ausdrucken. Für Kinder ab 3 Jahren, spannend bis etwa 11.</p>
-   <div class="cta"><a class="btn" href="buch/ranas-geheimer-schatz/">Geschichte kostenlos lesen</a><a class="btn ghost" href="#schatzkiste">Winterpaket holen</a></div>
-  </div>
- </div>
- <div class="ev2">
-  <div class="dl"><h3>Dein Kinder-Event bei Pia</h3><p>Du organisierst ein Event für Kinder in Bad Homburg, im Hochtaunus oder im Rhein-Main-Gebiet? Einen Kinderlauf, ein Sportfest, eine Vorlesestunde, ein Bewegungsangebot im Verein, in der Kita oder in der Bücherei? Erzähl mir davon. Passende Events stelle ich hier und auf Instagram kostenlos vor.</p><a class="btn" href="#kontakt" data-anliegen="event">Event melden</a></div>
-  <div class="dl wl"><h3>Nächstes Event verpassen?</h3><p>Ich sage dir Bescheid, sobald das nächste Bewegte Vorlesen feststeht.</p><a class="btn ghost" id="evWait" href="#kontakt" data-anliegen="warteliste">Informiere mich über das nächste Event</a></div>
- </div>
-</div></section>
-
-<section id="app"><div class="wrap split">
- <div><div class="eyebrow">Kostenlos, ohne Anmeldung</div><h2>Die App: jeden Tag ein kleines Abenteuer</h2>
-  <p class="lead" style="margin-top:12px">Pia sammelt mit jeder Übung Kraft für ihr Kürbishaus, und die Kinder helfen ihr dabei. So wird aus Üben eine Geschichte, auf die sich Kinder jeden Tag freuen.</p>
-  <ul class="check"><li>Training passend zum Alter, mit Bildern und Timer</li><li>Jede Woche ein neues Kapitel zum Vorlesen</li><li>Ein magischer Zauberpfad, auf dem jeder Trainingstag einen Stein zum Leuchten bringt, dazu Urkunden mit dem Namen deines Kindes</li><li>Eigene Übungen aus der Therapie hinzufügen und Pläne ausdrucken</li><li>Alles bleibt auf deinem Gerät, kein Konto, keine Daten bei mir</li></ul>
-  <div class="cta"><a class="btn" href="https://app.kuerbisfeepia.de/">App öffnen</a></div>
-  <p style="font-size:14.5px;color:var(--muted);margin-top:14px">Tipp: Im Browser „Zum Startbildschirm hinzufügen“ wählen, dann öffnet sich Pia wie eine richtige App.</p></div>
- <div><img class="phone" src="bilder/app.jpg" alt="Startseite der App Winterwunder im Flüsterwald" loading="lazy"></div>
-</div></section>
-
-<section id="buch"><div class="wrap">
- <div class="intro"><div class="eyebrow">Das Online-Buch</div><h2>Pias Geschichten aus dem Flüsterwald</h2>
- <p class="lead">Jede Jahreszeit ein eigenes Buch zum Durchblättern, direkt im Browser. Die Wintergeschichten gibt es lang und kurz für die Kleinen.</p></div>
- <div class="feature">
-  <a href="buch/ranas-geheimer-schatz/"><img src="bilder/buch-ranas-schatz.jpg" alt="Buchcover Ranas geheimer Schatz" loading="lazy"></a>
-  <div><span class="tag">Neu · kostenlos</span><h3 style="font-size:30px;margin:6px 0 10px">Ranas geheimer Schatz</h3>
-   <p style="margin:0 0 10px">Eine Mitmachgeschichte zum Vorlesen und Bewegen, geschrieben für den Bundesweiten Vorlesetag. Mit sieben Übungen aus der Kinderphysiotherapie und dem Kinderyoga, die ganz natürlich in die Geschichte eingebaut sind: schleichen wie ein Fuchs, flattern wie ein Schmetterling, eine Brücke über den Mondbach bauen.</p>
-   <ul class="check" style="margin:12px 0 20px"><li>Für Kinder ab 3 Jahren, spannend bis etwa 11</li><li>Etwa 15 Minuten Lesezeit, mit Bewegung 25 bis 30 Minuten</li><li>Mit Übungsanleitungen und Tipps für Eltern</li></ul>
-   <div class="cta"><a class="btn" href="buch/ranas-geheimer-schatz/">Jetzt lesen</a><button type="button" class="btn ghost" id="teilenBuch" style="cursor:pointer;font:inherit;font-weight:700">Mit anderen Familien teilen</button></div></div>
- </div>
- <div class="books">
-  <a class="book" href="lesen/#herbst" style="text-decoration:none"><img src="bilder/buch-herbst.jpg" alt="Buchcover Herbst" loading="lazy"><span class="tag">Online lesen</span><h3>Herbst</h3><small>Wie alles begann: Pia, Hazel, Bruno und Rana</small></a>
-  <a class="book" href="lesen/#winter" style="text-decoration:none"><img src="bilder/buch-winter.jpg" alt="Buchcover Winter" loading="lazy"><span class="tag">Online lesen</span><h3>Winter</h3><small>Winterwunder im Flüsterwald, 18 Wochen, lang und kurz</small></a>
-  <div class="book soon"><img src="bilder/buch-fruehling.jpg" alt="Buchcover Frühling" loading="lazy"><span class="tag soon">Bald erhältlich · ab März</span><h3>Frühling</h3><small>Ein erster Blick auf Elsa und Tante Linn</small></div>
- </div>
- <h3 style="text-align:center;font-size:26px;margin:50px 0 6px">Für die Kleinen</h3>
- <p style="text-align:center;margin:0 0 22px;color:var(--muted)">Kurze Vorlesegeschichten ab 2½ Jahren und Mitmachgeschichten für den Morgenkreis.</p>
- <div class="books small">
-  <a class="book" href="lesen/#klein" style="text-decoration:none"><img src="bilder/buch-klein.jpg" alt="Buchcover Winter für die Kleinen" loading="lazy"><span class="tag">Online lesen</span><h3>Winter für die Kleinen</h3><small>18 Wochen, ab 2½ Jahren</small></a>
-  <a class="book" href="lesen/#mitmach" style="text-decoration:none"><img src="bilder/buch-mitmach.jpg" alt="Buchcover Mitmachgeschichten" loading="lazy"><span class="tag">Online lesen</span><h3>Mitmachgeschichten</h3><small>3 Geschichten für den Morgenkreis</small></a>
-  <div class="book soon"><img src="bilder/buch-klein-herbst.jpg" alt="Buchcover Herbst für die Kleinen" loading="lazy"><span class="tag soon">Bald erhältlich · ab 1. Dezember</span><h3>Herbst für die Kleinen</h3></div>
-  <div class="book soon"><img src="bilder/buch-klein-fruehling.jpg" alt="Buchcover Frühling für die Kleinen" loading="lazy"><span class="tag soon">Bald erhältlich · ab März</span><h3>Frühling für die Kleinen</h3></div>
- </div>
- <p style="text-align:center;margin-top:14px"><a class="btn" href="lesen/">Im Online-Buch blättern</a></p>
-</div></section>
-
-<section id="uebungen" class="alt"><div class="wrap">
- <div class="split"><div><div class="eyebrow">Bewegung mit Herz</div><h2>Übungen, die Kinder wirklich machen wollen</h2>
-  <p class="lead" style="margin-top:12px">Bärengang, Eichhörnchen-Schaukel, Fuchsschritt: Alle Übungen stammen aus der Kinderphysiotherapie und sind in Pias Geschichten verpackt. Sie stärken Kraft, Gleichgewicht, Haltung und Körpergefühl.</p></div>
-  <div><img src="bilder/uebungen.jpg" alt="Pia und ihre Freunde beim Üben" style="border-radius:18px" loading="lazy"></div></div>
- <div class="ex-grid">
-  <div class="card"><h3>Übung der Woche</h3><p>Jede Woche eine neue Übung als kurzes Video auf Instagram, passend zum aktuellen Kapitel.</p><div class="links"><a class="ig" href="#">Auf Instagram ansehen</a></div></div>
-  <div class="card"><h3>Mitmachgeschichten</h3><p>Kurze Bewegungsgeschichten für Kita, Krippe und den Morgenkreis, zum Ausdrucken.</p><div class="links"><a href="lesen/#mitmach">Online durchblättern</a><a href="https://app.kuerbisfeepia.de/Mitmachgeschichte-Baer-und-Maus.pdf">Bär und Maus (PDF)</a><a href="https://app.kuerbisfeepia.de/Mitmachgeschichte-Maus-und-Welpe.pdf">Maus und Welpe (PDF)</a><a href="https://app.kuerbisfeepia.de/Mitmachgeschichte-Baer-Maus-Frosch.pdf">Bär, Maus und Frosch (PDF)</a></div></div>
-  <div class="card"><h3>Zum Ausdrucken</h3><p>Kreativ-Workbook und Rätselheft zum Winter, mit Malseiten, Rätseln und Übungen.</p><div class="links"><a href="https://app.kuerbisfeepia.de/winterwunder-workbook.pdf">Kreativ-Workbook (PDF)</a><a href="https://app.kuerbisfeepia.de/winterwunder-raetselheft.pdf">Rätselheft (PDF)</a><a href="https://app.kuerbisfeepia.de/Uebungskarten-Bilder.zip">Alle Übungskarten-Bilder (ZIP)</a></div></div>
- </div>
-</div></section>
-
-<section id="welt"><div class="wrap">
- <div class="intro"><div class="eyebrow">Die Welt von Pia</div><h2>Der Flüsterwald und seine Bewohner</h2>
- <p class="lead">Pia wohnt im Kürbishaus am Waldrand. Hinter dem Mondbach, am Sonnenhang und draußen auf den Feldern warten ihre Freunde.</p></div>
- <div class="figures">
-  <figure><img src="bilder/figur-pia.jpg" alt=""><figcaption>Pia<small>die Kürbisfee</small></figcaption></figure>
-  <figure><img src="bilder/figur-hazel.jpg" alt=""><figcaption>Hazel<small>das Eichhörnchen</small></figcaption></figure>
-  <figure><img src="bilder/figur-bruno.jpg" alt=""><figcaption>Bruno<small>der Igel</small></figcaption></figure>
-  <figure><img src="bilder/figur-rana.jpg" alt=""><figcaption>Rana<small>die Füchsin</small></figcaption></figure>
-  <figure><img src="bilder/figur-oda.jpg" alt=""><figcaption>Oda<small>die Eule</small></figcaption></figure>
-  <figure><img src="bilder/figur-kasimir.jpg" alt=""><figcaption>Kasimir<small>die Fledermaus</small></figcaption></figure>
-  <figure><img src="bilder/figur-ophelia.jpg" alt=""><figcaption>Ophelia<small>die Wolfsspinne</small></figcaption></figure>
-  <figure><img src="bilder/figur-mama.jpg" alt=""><figcaption>Vega<small>die Feldfee</small></figcaption></figure>
- </div>
-</div></section>
-
-<section id="schatzkiste" class="shop"><span id="shop"></span><div class="wrap">
- <div class="intro"><div class="eyebrow">Pias Schatzkiste</div><h2 style="color:#fff">Geschenke aus dem Flüsterwald</h2>
- <p class="lead">Alles hier ist kostenlos und bleibt es auch. Pia ist in meiner Kinderphysiotherapie entstanden, und ich möchte, dass möglichst viele Kinder mit ihr in Bewegung kommen. Teilt die Schätze gern mit anderen Familien, mit Großeltern, Kita und Schule.</p></div>
- <div class="shop-grid three">
-  <div class="shop-card"><img src="bilder/buch-ranas-schatz.jpg" alt="" loading="lazy"><span class="free">Kostenlos · online</span><h3 style="color:#fff">Ranas geheimer Schatz</h3><p>Die Mitmachgeschichte zum Durchblättern auf Handy und Tablet. Für Kinder ab 3 Jahren, spannend bis etwa 11.</p>
-   <div class="btns"><a class="btn light" href="buch/ranas-geheimer-schatz/">Online lesen</a></div></div>
-  <div class="shop-card"><img src="bilder/vorlesetag.jpg" alt="" loading="lazy"><span class="free">Kostenlos · PDF</span><h3 style="color:#fff">Das Winterpaket</h3><p>Die ganze Geschichte zum Ausdrucken, dazu Ausmalbilder, Weihnachtskarten zum Ausmalen und Bastelanleitungen für Strohsterne, Wichtel und ein Kürbishaus.</p>
-   <div class="btns"><a class="btn light" id="dlWinter" href="downloads/Ranas-geheimer-Schatz-Winterpaket.pdf" download>Kostenlos herunterladen</a></div></div>
-  <div class="shop-card"><img src="bilder/krafttier-fuchs.jpg" alt="" loading="lazy"><span class="free">Kostenlos · PDF</span><h3 style="color:#fff">Dein Krafttier Fuchs</h3><p>Dein Faltbüchlein für unterwegs: ein Blatt, einmal schneiden, fertig. Mit Mutmach-Sätzen wie „Ich bin mutig“ und „Ich stehe sicher auf meinen Pfoten“, zum Ausmalen und mit einer kleinen Erdungsübung.</p>
-   <div class="btns"><a class="btn light" id="dlFuchs" href="downloads/Dein-Krafttier-Fuchs-Faltbuechlein.pdf" download>Kostenlos herunterladen</a></div></div>
- </div>
- <div class="merch">
-  <div><span class="free" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#E3EDD8;color:#4E7A3A;border-radius:999px;padding:3px 10px">Ohne Gewinn</span>
-   <h3 style="color:#fff;margin-top:10px">Pia zum Anziehen</h3>
-   <p>Euer Kind liebt Pia und ihre Freunde? Dann gibt es sie auch als Sportshirt, mit Mutmach-Sprüchen aus dem Flüsterwald für Turnhalle, Sportverein und Spielplatz. Ich verdiene daran nichts: Ihr zahlt nur, was Spreadshirt für Shirt, Druck und Versand berechnet. Ein kleiner Motivationsschub zum Anziehen.</p></div>
-  <div><a class="btn light" id="merchBtn" href="#">Zum Spreadshirt-Shop</a></div>
- </div>
- <div class="news" id="newsBox" hidden>
-  <div><h3 style="color:#fff">Post aus dem Flüsterwald</h3><p>Ab und zu eine kurze E-Mail, wenn es etwas Neues gibt: neue Geschichten, Events und Aktionen. Keine Werbung und keine Kaufangebote, Abmeldung jederzeit mit einem Klick.</p></div>
-  <a class="btn light" id="newsBtn" href="#">Eintragen</a>
- </div>
- <p class="smallprint">Alle Materialien sind für den privaten Gebrauch, in der Familie, in Kita und Schule. Bitte teilt den Link zu dieser Seite statt der Dateien selbst.</p>
-</div></section>
-
-<section id="praxis"><div class="wrap praxis">
- <div><div class="eyebrow">Aus der Praxis</div><h2>Kinderphysiotherapie in Bad Homburg</h2>
-  <p class="lead" style="margin-top:12px">Hinter Pia steht die Kinderphysiotherapie der Praxis Humaneo. Dort begleiten wir Babys, Kleinkinder und Schulkinder, wenn Bewegung, Haltung, Koordination oder Entwicklung etwas Unterstützung brauchen.</p>
-  <p>Ihr fragt euch, ob euer Kind Unterstützung braucht? Sprecht mit eurer Kinderärztin oder eurem Kinderarzt, oder meldet euch direkt bei uns in der Praxis.</p>
-  <div class="cta" style="margin-top:20px"><a class="btn" href="https://humaneo-praxis.de/kinder-kleinkinder.html" rel="noopener">Zur Kinderphysiotherapie bei Humaneo</a><a class="btn ghost" href="tel:+4961729177791">06172 9177791</a></div></div>
- <div class="box"><h3 style="margin-bottom:8px">Praxis Humaneo</h3><p>Physiotherapie und Kinderphysiotherapie<br>Daimlerstraße 13<br>61352 Bad Homburg</p><p style="color:var(--muted);font-size:15px;margin-top:12px">Termine nach Vereinbarung. Kostenfreie Parkplätze direkt vor der Praxis.</p></div>
-</div></section>
-
-<section id="ueber" class="alt"><div class="wrap split rev">
- <div><img class="me" src="bilder/alexandra.jpg" alt="Alexandra Amersbach im Podcast-Studio" loading="lazy"></div>
- <div><div class="eyebrow">Die Frau hinter Pia</div><h2>Hallo, ich bin Alexandra</h2>
-  <p class="lead" style="margin-top:12px">Ich bin Kinderphysiotherapeutin und arbeite seit 2010 mit Babys und Kindern, heute in der Praxis Humaneo in Bad Homburg, die ich gemeinsam mit Michael Amersbach leite. Oft ist mein Therapiebegleithund James mit dabei.</p>
-  <p>Pia ist in meiner Praxis entstanden: aus einer kleinen Feentür, die ich orange und schwarz angemalt habe. Seitdem erlebe ich jeden Tag, wie viel mehr Kinder sich bewegen, wenn eine Geschichte dahintersteckt.</p>
-  <p class="quote">Bewegung macht Magie lebendig.</p>
-  <div class="np"><h3>Kostenlos, und das bleibt so</h3>
-   <p>Pia ist ein Herzensprojekt ohne Gewinn. Die App, das Online-Buch und alle PDFs zum Ausdrucken bleiben in der Form, wie es sie heute gibt, immer kostenlos. Auch an den Shirts verdiene ich nichts. Denn jedes Kind soll die Möglichkeit haben, die Magie von Bewegung zu erleben.</p>
-   <p>Vielleicht gibt es irgendwann zusätzlich eine aufwändigere App-Variante oder einzelne Angebote, die etwas kosten. Das kostenlose Angebot bleibt trotzdem bestehen. Ich möchte, dass Kinder in Bewegung kommen, dass Eltern entlastet werden und dass Freude an Bewegung entsteht, ein bisschen Magie im Alltag.</p>
-   <p>Mein Wunsch: Pia soll sich durch ganz Deutschland verbreiten. Am meisten hilft es, wenn ihr sie mit anderen Familien, Kitas und Schulen teilt.</p></div>
-  <p>Damit alles kostenlos bleiben kann, entstehen Pias Bilder bisher mit Unterstützung von KI, nach meinen eigenen Ideen und Vorgaben. Geschichten, Übungen und Konzept kommen von mir.</p>
-  <div class="cta"><a class="btn" href="#mitmachen">Mitmachen und unterstützen</a><a class="btn ghost" href="https://humaneo-praxis.de/kinder-kleinkinder.html" rel="noopener">Kinderphysiotherapie bei Humaneo</a></div></div>
-</div></section>
-
-<section id="mitmachen" class="alt"><div class="wrap">
- <div class="intro"><div class="eyebrow">Mitmachen</div><h2>Bewegung macht Magie lebendig</h2>
- <p class="lead">Pia ist ein Herzensprojekt, und ich nehme gern andere mit ins Boot, die Lust haben, Kinder in Bewegung zu bringen. Für die Kinder, für ihre Zukunft und für die Natur, in der sie aufwachsen.</p></div>
- <div class="helpers">
-  <div class="helper star"><span class="tag">Mein großer Traum</span><h3>Illustratorin gesucht</h3><p>Du zeichnest mit Herz und hast Lust, Pia und den Flüsterwald ohne Gewinn zu illustrieren? Dein Name und deine Arbeit bekommen hier einen festen Platz, mit Link zu deiner Seite.</p><a href="#kontakt" data-anliegen="mitmachen">Ich habe Lust</a></div>
-  <div class="helper"><h3>Expertinnen und Experten</h3><p>Aus Pädagogik, Sport, Therapie, Leseförderung oder Naturschutz? Gemeinsame Ideen, Events und Mitmachaktionen für Kinder, gern auch draußen im Wald.</p><a href="#kontakt" data-anliegen="mitmachen">Kontakt aufnehmen</a></div>
-  <div class="helper"><h3>App- und Web-Profis</h3><p>Bisher entsteht alles in Eigenregie. Wer sich mit App-Gestaltung, Design oder Technik auskennt und Pia unterstützen möchte, ist herzlich willkommen.</p><a href="#kontakt" data-anliegen="mitmachen">Unterstützung anbieten</a></div>
-  <div class="helper"><h3>Alle, die Pia mögen</h3><p>Teilt die Geschichten und die App mit Familien, Kitas, Schulen und Vereinen. Jede Weiterempfehlung bringt ein Kind mehr in Bewegung.</p><a href="buch/ranas-geheimer-schatz/">Geschichte teilen</a></div>
- </div>
-</div></section>
-
-<section id="kontakt"><div class="wrap kontakt">
- <div class="intro"><div class="eyebrow">Kontakt</div><h2>Schreib mir</h2>
- <p class="lead">Fragen zu Pia, ein Kinder-Event für die Region, eine Idee für Kita oder Schule oder einfach ein Gruß aus dem Wohnzimmer: Ich freue mich über deine Nachricht.</p></div>
- <form class="kf" id="kf" novalidate>
-  <label>Worum geht es?<select name="Anliegen" id="kfAnliegen">
-   <option value="Frage zu Kürbisfee Pia">Frage zu Kürbisfee Pia</option>
-   <option value="Event melden">Ein Kinder-Event melden</option>
-   <option value="Warteliste Bewegtes Vorlesen">Über das nächste Bewegte Vorlesen informieren</option>
-   <option value="Mitmachen und unterstützen">Mitmachen und unterstützen</option>
-   <option value="Kita, Schule oder Praxis">Kita, Schule oder Praxis</option>
-   <option value="Presse und Kooperation">Presse und Kooperation</option>
-   <option value="Feedback">Feedback und Grüße</option>
-  </select></label>
-  <div class="two"><label>Dein Name<input name="Name" required autocomplete="name"></label><label>Deine E-Mail-Adresse<input name="email" type="email" required autocomplete="email"></label></div>
-  <div class="evf" id="kfEvent" hidden>
-   <label>Name des Events<input name="Event"></label>
-   <div class="two"><label>Datum und Uhrzeit<input name="Wann" placeholder="z. B. Sa., 14. März, 10 Uhr"></label><label>Ort<input name="Ort" placeholder="z. B. Kurpark Bad Homburg"></label></div>
-   <div class="two"><label>Für welches Alter?<input name="Alter" placeholder="z. B. 4 bis 10 Jahre"></label><label>Link zum Event (optional)<input name="Link" type="url" placeholder="https://"></label></div>
-  </div>
-  <label><span id="kfMsgLabel">Deine Nachricht</span><textarea name="Nachricht" required></textarea></label>
-  <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <label class="check"><input type="checkbox" id="kfOk" required><span>Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Nachricht verarbeitet werden. Mehr dazu in der <button type="button" data-legal="datenschutz" style="font:inherit;color:var(--pumpkin);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">Datenschutzerklärung</button>.</span></label>
-  <div id="kfMsg" class="msg" hidden></div>
-  <button class="btn" type="submit" id="kfBtn">Nachricht senden</button>
- </form>
-</div></section>
-</main>
-
-<footer><div class="wrap">
- <div><strong style="color:var(--ink);font-family:Lora,serif;font-size:19px">Kürbisfee Pia</strong><br>Geschichten, die Kinder in Bewegung bringen.<br>Ein Herzensprojekt ohne Gewinn. App und Materialien bleiben kostenlos.<br>Die App ersetzt keine physiotherapeutische oder ärztliche Beratung.</div>
- <div class="fl"><a href="https://app.kuerbisfeepia.de/">App</a><a href="buch/ranas-geheimer-schatz/">Mitmachgeschichte</a><a href="#schatzkiste">Schatzkiste</a><a class="ig" href="#">Instagram</a><a href="https://humaneo-praxis.de/kinder-kleinkinder.html" rel="noopener">Kinderphysiotherapie Humaneo</a><a href="#ueber">Über uns</a><a href="#mitmachen">Mitmachen</a><a href="#kontakt">Kontakt</a><button type="button" data-legal="impressum">Impressum</button><button type="button" data-legal="datenschutz">Datenschutz</button></div>
- <div style="width:100%">© 2026 Alexandra Amersbach</div>
-</div></footer>
-
-<dialog id="legal" aria-label="Rechtliches"><div class="x"><button type="button" data-close>Schließen</button></div><div class="in" id="legalIn"></div></dialog>
+<div class="top" id="top"></div>
+<main id="main"></main>
 <script>
-/* ===== Links hier eintragen ===== */
-const LINKS={
-  merch:"https://kuerbisfeepia.myspreadshop.de/",  // Spreadshirt-Shop (ohne Gewinn)
-  instagram:"https://www.instagram.com/kuerbisfeepia/",
-  formular:"alexandra.humaneo@gmail.com",  // Hier kommen Kontaktformular und Event-Meldungen an
-  // Eintragsseiten bei systeme.io (shop.kuerbisfeepia.de). Leer = direkter Download ohne E-Mail.
-  winterpaket:"",   // z. B. https://shop.kuerbisfeepia.de/winterpaket
-  fuchs:"",         // z. B. https://shop.kuerbisfeepia.de/krafttier-fuchs
-  newsletter:""     // z. B. https://shop.kuerbisfeepia.de/post-aus-dem-fluesterwald (leer = Kasten ausgeblendet)
-};
-/* ===== Termine hier eintragen (vergangene verschwinden von selbst) =====
-   Beispiel: {datum:"2027-03-14", zeit:"10 Uhr", titel:"Kinderlauf im Kurpark", ort:"Kurpark Bad Homburg", text:"Für Kinder von 4 bis 10 Jahren.", link:"https://..."} */
-const EVENTS=[
-  {datum:"2026-11-29", zeit:"10:30–11:30 Uhr", titel:"Einladung zu Run Kids Bad Homburg – Laufen, spielen, gemeinsam wachsen!", ort:"Treffpunkt: MySoulSpace Café, Schwedenpfad 6, Bad Homburg · Bewegungsort: Jubiläumspark", text:"Run Kids ist ein pädagogisch begleitetes Bewegungsangebot der DKB Kompassfamilie für Kinder von 4 bis 11 Jahren. Im Mittelpunkt stehen die Freude an der Bewegung, das gemeinsame Erleben und die individuellen Fähigkeiten jedes Kindes. Das Besondere: Jedes Kind bewegt sich in seinem eigenen Tempo – ohne Leistungsdruck. Vorkenntnisse sind nicht erforderlich. Dank der Unterstützung engagierter Sponsoren ist die Teilnahme kostenlos und ohne Anmeldung. Tipp: Bequeme Sport- und Laufkleidung anziehen.", link:""}
-];
-const LEGAL={impressum:`
-    <h3>Impressum</h3>
-    <h4>Angaben gemäß § 5 DDG</h4>
-    <p>Alexandra Amersbach<br>
-    c/o Humaneo – Praxis für Physiotherapie und Kinderphysiotherapie<br>
-    Daimlerstraße 13<br>
-    61352 Bad Homburg v.d.H.</p>
-    <h4>Kontakt</h4>
-    <p>Telefon: 06172 9177791<br>
-    E-Mail: mail@humaneo-praxis.de<br>
-    Web: www.humaneo-praxis.de</p>
-    <h4>Berufsbezeichnung</h4>
-    <p>Staatlich anerkannte Physiotherapeutin mit Spezialisierung auf Pädiatrische Physiotherapie (Berufsbezeichnung verliehen in der Bundesrepublik Deutschland).</p>
-    <h4>Verantwortlich für den Inhalt gemäß § 18 Abs. 2 MStV</h4>
-    <p>Alexandra Amersbach (Anschrift wie oben)</p>
-    <h4>Kennzeichnung von KI-Inhalten</h4>
-    <p>Illustrationen: Die Bildwelt von Kürbisfee Pia wurde nach eigenen kreativen Vorgaben mit Unterstützung KI-basierter Bildgenerierung gestaltet. Die dargestellten Personen und Figuren sind keine echten Aufnahmen.</p>
-    <p>Konzept, Texte und fachliche Inhalte: Alexandra Amersbach.</p>
-    <h4>Haftung für Links</h4>
-    <p>Diese Website und die App enthalten Links zu externen Webseiten Dritter, auf deren Inhalte ich keinen Einfluss habe. Für diese fremden Inhalte übernehme ich keine Gewähr. Verantwortlich ist immer der jeweilige Anbieter.</p>
-    <h4>Urheberrecht</h4>
-    <p>Texte, Bilder, Figuren und Übungen dieser Website und der App sind urheberrechtlich bzw. durch weitere Rechte geschützt. Eine Vervielfältigung, Veränderung oder Weitergabe über den privaten Gebrauch hinaus ist nur mit meiner vorherigen Erlaubnis zulässig.</p>
-    <p>Kürbisfee Pia ist ein eigenes Angebot von Alexandra Amersbach. Es wird von der Praxis Humaneo angeboten und verlinkt, ist aber kein Angebot der Praxis.</p>
-    <p>Hinweis: Die App ersetzt keine individuelle physiotherapeutische Anleitung und keine ärztliche Beratung.</p>`,datenschutz:`
-    <h3>Datenschutzerklärung</h3>
-    <p>Stand: November 2026</p>
-    <h4>1. Verantwortliche</h4>
-    <p>Alexandra Amersbach, c/o Humaneo, Daimlerstraße 13, 61352 Bad Homburg v.d.H.<br>
-    E-Mail: mail@humaneo-praxis.de · Telefon: 06172 9177791</p>
-    <h4>2. Kurz gesagt</h4>
-    <p>Diese Website und die App kommen ohne Benutzerkonto, ohne Cookies und ohne Tracking oder Statistik-Tools aus. Ich erhalte keine Daten über deine Nutzung der App. Daten von dir bekomme ich nur, wenn du mir selbst schreibst, zum Beispiel über das Kontaktformular, oder dich für Post aus dem Flüsterwald einträgst.</p>
-    <h4>3. Daten auf deinem Gerät</h4>
-    <p>Wenn du die App benutzt, speichert sie folgende Angaben ausschließlich im lokalen Speicher (localStorage) deines Browsers auf deinem Gerät: ein von dir eingegebener Name (am besten nur ein Vorname oder Spitzname), abgehakte Übungen, Kürbisse und Abzeichen, gewählte Einstellungen sowie selbst hinzugefügte Übungen mit Fotos, Videolinks und der optionale Kindermodus-PIN. Diese Daten werden nicht an mich oder Dritte übertragen und nicht in einer Cloud gespeichert. Ich habe darauf keinen Zugriff.</p>
-    <p>Du kannst die Daten jederzeit selbst löschen, indem du in deinem Browser die Website-Daten dieser Seite löschst. Dann sind auch Fortschritt und eigene Übungen weg. Bitte gib keine Gesundheitsdaten oder Nachnamen von Kindern ein, das ist für die Nutzung nicht nötig. Die App richtet sich an Eltern und Bezugspersonen, Kinder nutzen sie unter deren Aufsicht.</p>
-    <h4>4. Bereitstellung der Seite (Hosting)</h4>
-    <p>Website und App werden über GitHub Pages bereitgestellt (GitHub Inc., eine Tochter der Microsoft Corporation, USA). Beim Aufruf verarbeitet der Hosting-Anbieter technisch bedingt deine IP-Adresse und Zugriffsdaten (Datum, Uhrzeit, abgerufene Datei, Browsertyp) in Server-Logdateien. Das ist erforderlich, um dir Website und App auszuliefern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und funktionsfähigen Bereitstellung). Eine Übermittlung in die USA kann dabei stattfinden; sie stützt sich auf die vom Anbieter bereitgestellten Garantien (EU-US Data Privacy Framework bzw. Standardvertragsklauseln). Ich selbst setze keine Cookies und keine Analyse-Dienste ein. Schriftarten und Bilder werden von dieser Seite selbst geladen, nicht von Servern Dritter.</p>
-    <h4>5. Externe Links</h4>
-    <p>Diese Website und die App enthalten Links zu meinen Eintragsseiten bei systeme.io, zum Merchandise-Shop bei Spreadshirt, zu Instagram, YouTube (Videos), WhatsApp (Kürbisfee-Kanal und Terminanfrage) und zur Praxis-Website www.humaneo-praxis.de. Die Inhalte werden nicht eingebettet. Erst wenn du einen Link antippst, verlässt du diese Seite, und es gelten die Datenschutzbestimmungen des jeweiligen Anbieters. Bestellungen und Zahlungen im Merchandise-Shop laufen ausschließlich über Spreadshirt. Die Ticketbuchung für Veranstaltungen läuft gegebenenfalls über Eventbrite.</p>
-    <h4>6. Kontaktaufnahme und Kontaktformular</h4>
-    <p>Wenn du mir per Kontaktformular, E-Mail, WhatsApp oder Telefon schreibst, verarbeite ich deine Angaben (z. B. Name, Nachricht, Kontaktdaten) zur Bearbeitung deiner Anfrage, Rechtsgrundlage Art. 6 Abs. 1 lit. b bzw. f DSGVO. Bei WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp.</p>
-    <p>Das Kontaktformular auf dieser Website wird über den Dienst FormSubmit (formsubmit.co) übermittelt. FormSubmit leitet deine Angaben (Anliegen, Name, E-Mail-Adresse, Nachricht und bei Event-Meldungen die Angaben zum Event) als E-Mail an mein Postfach weiter, das bei Google (Gmail) liegt. Dabei kann eine Übermittlung in Länder außerhalb der EU, insbesondere in die USA, stattfinden. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du mit dem Haken im Formular gibst und jederzeit widerrufen kannst, sowie Art. 6 Abs. 1 lit. b DSGVO. Ich lösche deine Nachricht, sobald sie erledigt ist und keine Aufbewahrungspflichten bestehen. Wenn du ein Event meldest, veröffentliche ich nur die Angaben zum Event, nicht deinen Namen oder deine E-Mail-Adresse.</p>
-    <h4>6a. Kostenlose Downloads und Post aus dem Flüsterwald</h4>
-    <p>Für einige kostenlose Materialien und für gelegentliche Neuigkeiten aus dem Flüsterwald kannst du deine E-Mail-Adresse auf einer Seite von systeme.io (systeme.io SAS, Frankreich) eintragen. Du bekommst dann eine E-Mail, in der du deine Eintragung bestätigst (Double-Opt-in), und anschließend den Download. Neuigkeiten per E-Mail schicke ich nur, wenn du dem ausdrücklich zugestimmt hast. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst dich jederzeit über den Link in jeder E-Mail abmelden; dann lösche ich deine Adresse aus der Liste.</p>
-    <h4>7. Deine Rechte</h4>
-    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner personenbezogenen Daten, auf Datenübertragbarkeit sowie auf Widerspruch gegen Verarbeitungen, die auf berechtigtem Interesse beruhen. Wende dich dazu an die oben genannte Adresse. Außerdem hast du das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, z. B. beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit, Postfach 3163, 65021 Wiesbaden.</p>
-    <h4>8. Änderungen</h4>
-    <p>Ich passe diese Erklärung an, wenn sich die App oder die Rechtslage ändert. Es gilt die jeweils aktuelle Fassung in der App.</p>`};
-function setLink(el,url){if(url){el.href=url;el.rel="noopener"}else{el.setAttribute("aria-disabled","true");el.textContent="Coming soon";el.removeAttribute("href");el.style.opacity=".7";el.style.cursor="default"}}
-setLink(document.getElementById("merchBtn"),LINKS.merch);
-document.querySelectorAll("a.ig").forEach(a=>{a.href=LINKS.instagram;a.rel="noopener"});
-/* Downloads: mit Eintragsseite über E-Mail, sonst direkt */
-[["dlWinter",LINKS.winterpaket],["dlFuchs",LINKS.fuchs]].forEach(([id,url])=>{if(!url)return;const a=document.getElementById(id);a.href=url;a.rel="noopener";a.removeAttribute("download");a.textContent="Kostenlos per E-Mail erhalten"});
-if(LINKS.newsletter){const w=document.getElementById("evWait");w.href=LINKS.newsletter;w.rel="noopener";w.removeAttribute("data-anliegen");document.getElementById("newsBox").hidden=false;const n=document.getElementById("newsBtn");n.href=LINKS.newsletter;n.rel="noopener"}
-/* Termine */
-(function(){const box=document.getElementById("evList");const heute=new Date();heute.setHours(0,0,0,0);
- const M=["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sep.","Okt.","Nov.","Dez."];
- const L=EVENTS.filter(e=>new Date(e.datum+"T23:59")>=heute).sort((a,b)=>a.datum.localeCompare(b.datum));
- const t=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
- if(!L.length){box.innerHTML='<div class="evitem"><div class="evdate">Bald<small>neue Termine</small></div><div><h3>Gerade steht kein Termin fest</h3><p>Das nächste Bewegte Vorlesen ist in Planung. Trag dich unten ein, dann sage ich dir Bescheid.</p></div></div>';return}
- box.innerHTML=L.map(e=>{const d=new Date(e.datum+"T12:00");return '<div class="evitem"><div class="evdate">'+d.getDate()+'.<small>'+M[d.getMonth()]+' '+d.getFullYear()+'</small></div><div><h3>'+t(e.titel)+'</h3><p>'+(e.zeit?t(e.zeit)+' · ':'')+t(e.ort)+'</p>'+(e.text?'<p>'+t(e.text)+'</p>':'')+(e.link?'<p><a href="'+t(e.link)+'" rel="noopener">Mehr erfahren</a></p>':'')+'</div></div>'}).join("")})();
-/* Teilen */
-(function(){const b=document.getElementById("teilenBuch");if(!b)return;const url="https://kuerbisfeepia.de/buch/ranas-geheimer-schatz/",txt="Ranas geheimer Schatz: eine kostenlose Mitmachgeschichte mit Kürbisfee Pia für Kinder ab 3 Jahren. Zum Vorlesen und Mitbewegen:";
- b.onclick=async()=>{try{if(navigator.share){await navigator.share({title:"Ranas geheimer Schatz",text:txt,url});return}await navigator.clipboard.writeText(url);b.textContent="Link kopiert"}catch(e){if(e&&e.name==="AbortError")return;prompt("Link zum Kopieren:",url)}}})();
-/* Kontaktformular */
-(function(){const f=document.getElementById("kf"),sel=document.getElementById("kfAnliegen"),ev=document.getElementById("kfEvent"),msg=document.getElementById("kfMsg"),btn=document.getElementById("kfBtn"),lab=document.getElementById("kfMsgLabel");
- function upd(){const e=sel.value==="Event melden";ev.hidden=!e;ev.querySelector('[name="Event"]').required=e;lab.textContent=e?"Kurze Beschreibung: Was erwartet die Kinder?":sel.value.startsWith("Warteliste")?"Wie viele Kinder, und wie alt sind sie? (optional)":"Deine Nachricht";f.Nachricht.required=!sel.value.startsWith("Warteliste")}
- sel.addEventListener("change",upd);upd();
- document.addEventListener("click",e=>{const a=e.target.closest("[data-anliegen]");if(!a)return;sel.value={event:"Event melden",warteliste:"Warteliste Bewegtes Vorlesen",mitmachen:"Mitmachen und unterstützen"}[a.dataset.anliegen]||sel.value;upd()});
- function show(t,ok,html){msg.hidden=false;msg.className="msg "+(ok?"ok":"err");if(html)msg.innerHTML=t;else msg.textContent=t}
- f.addEventListener("submit",async e=>{e.preventDefault();
-  if(!f.checkValidity()||!document.getElementById("kfOk").checked){f.reportValidity();if(!document.getElementById("kfOk").checked)show("Bitte bestätige noch kurz den Datenschutz-Hinweis.",false);return}
-  if(f._honey.value)return;
-  const d={};new FormData(f).forEach((v,k)=>{if(v&&k!=="_honey")d[k]=v});d._subject="Kürbisfee Pia: "+sel.value;d._template="table";d._replyto=d.email;
-  btn.disabled=true;btn.textContent="Wird gesendet …";
-  try{const r=await fetch("https://formsubmit.co/ajax/"+LINKS.formular,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));
-   if(!r.ok||j.success==="false"||j.success===false)throw new Error(j.message||"Fehler");
-   f.reset();upd();show("Danke für deine Nachricht! Ich melde mich so bald wie möglich.",true)}
-  catch(err){const body=Object.entries(d).filter(([k])=>!k.startsWith("_")).map(([k,v])=>k+": "+v).join("\n");
-   show('Das Senden hat gerade nicht geklappt. Du kannst mir auch direkt schreiben: <a href="mailto:'+LINKS.formular+'?subject='+encodeURIComponent("Kürbisfee Pia: "+sel.value)+'&body='+encodeURIComponent(body)+'">'+LINKS.formular+'</a>',false,true)}
-  btn.disabled=false;btn.textContent="Nachricht senden"})})();
-const dlg=document.getElementById("legal");
-document.addEventListener("click",e=>{const b=e.target.closest("[data-legal]");if(b){document.getElementById("legalIn").innerHTML=LEGAL[b.dataset.legal];dlg.showModal();return}
- if(e.target.closest("[data-close]")||e.target===dlg)dlg.close()});
-if(location.hash==="#impressum"||location.hash==="#datenschutz"){document.getElementById("legalIn").innerHTML=LEGAL[location.hash.slice(1)];dlg.showModal()}
+const BOOKS={
+ herbst:{t:"Kürbisfee Pia",s:"Herbstgeschichten",cover:"img/cover-herbst.jpg",lead:"Wie alles begann: Pia lernt Hazel, Bruno, Rana und Oda kennen. Acht Kapitel zum Vorlesen, für Kinder ab etwa 6 Jahren.",kick:"Herbst · Kapitel",unit:"Kapitel"},
+ klein:{t:"Für die Kleinen",s:"Geschichten für die Kleinen",cover:"img/cover-klein.jpg",lead:"Kurze Wintergeschichten zum Vorlesen für Kinder ab 2½ Jahren, etwa 5 bis 7 Minuten. Jede beginnt und endet gleich, und immer wenn Pia Kraft braucht, rufen alle: „Eins, zwei, drei, Kraft herbei!“",kick:"Für die Kleinen · Woche",unit:"Woche"},
+ mitmach:{t:"Mitmachgeschichten",s:"Mitmachgeschichten",cover:"img/cover-mitmach.jpg",lead:"Drei kleine Bewegungsgeschichten für den Morgenkreis oder zu Hause, schon für Kinder unter 3 Jahren. Zu jeder Szene steht im Kasten „Mitmachen“, welche Bewegung alle zusammen machen.",kick:"Mitmachgeschichte",unit:"Geschichte"},
+ winter:{t:"Winterwunder im Flüsterwald",s:"Wintergeschichten",cover:"img/cover-winter.jpg",lead:"Pia und ihre Freunde durch den Winter, von November bis zum ersten Frühlingsboten. Jede Geschichte gibt es lang (ab etwa 6 Jahren) und kurz für die Kleinen (ab 4 Jahren).",kick:"Winter · Woche",unit:"Woche"}};
+const APP="https://app.kuerbisfeepia.de/";
+let DATA=null;
+const S={view:"shelf",book:null,ch:0,page:0,pages:1,per:1,ver:"lang",fs:19,night:false,goEnd:false};
+try{const o=JSON.parse(localStorage.getItem("pia-lesen")||"{}");Object.assign(S,{ver:o.ver||"lang",fs:o.fs||19,night:!!o.night,funken:o.funken||{}})}catch(e){}
+function save(){try{localStorage.setItem("pia-lesen",JSON.stringify({ver:S.ver,fs:S.fs,night:S.night,funken:S.funken||{},["pos_"+S.book]:S.ch}))}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function nowWeek(){if(!DATA)return -1;const t=new Date();let k=-1;DATA.winter.forEach((w,i)=>{const [y,m,d]=w.from.split("-").map(Number);if(t>=new Date(y,m-1,d))k=i});return k}
+function applyTheme(){document.documentElement.toggleAttribute("data-night",S.night);document.documentElement.style.setProperty("--fs",S.fs+"px")}
+function drawTop(){
+ const home=`<a class="home" href="../"><img src="img/logo.jpg" alt=""><span>Pias Geschichten</span></a>`;
+ if(S.view==="read"){
+  const b=S.book;
+  $("#top").innerHTML=`<button class="tb" onclick="route('#${b}')" aria-label="Inhalt">Inhalt</button><span class="ttl" style="margin-right:auto">${esc(BOOKS[b].t)}</span>
+  ${b==="winter"?`<div class="seg" role="group" aria-label="Fassung"><button class="${S.ver==="lang"?"on":""}" onclick="setVer('lang')">Leseratten</button><button class="${S.ver==="kurz"?"on":""}" onclick="setVer('kurz')">Mitmachen</button></div>`:""}
+  <button class="tb fsz" onclick="setFs(-1)" aria-label="Schrift kleiner">A−</button><button class="tb fsz" onclick="setFs(1)" aria-label="Schrift größer">A+</button>
+  <button class="tb ${S.night?"on":""}" onclick="S.night=!S.night;applyTheme();save();drawTop();layout(true)" aria-label="Nachtmodus">Nacht</button>`;
+ } else $("#top").innerHTML=home+`<a class="tb" href="${APP}" style="text-decoration:none">Zur App</a>`;
+}
+function shelf(){
+ S.view="shelf";drawTop();
+ $("#main").innerHTML=`<div class="shelf"><div style="font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--pumpkin);font-weight:700">Online-Buch</div>
+ <h1>Pias Geschichten aus dem Flüsterwald</h1>
+ <p class="lead">Zum Vorlesen und Selberlesen. Such dir ein Buch aus und blättere einfach los, mit den Pfeilen, mit einem Wisch zur Seite oder mit einem Tipp an den Seitenrand.</p>
+ <h2 class="row">Zum Vorlesen ab 6 Jahren</h2>
+ <div class="covers">
+  <button class="cv" onclick="route('#herbst')"><img src="img/cover-herbst.jpg" alt="Buchcover Herbstgeschichten"><b>Herbst</b><small>8 Kapitel · Wie alles begann</small></button>
+  <button class="cv" onclick="route('#winter')"><img src="img/cover-winter.jpg" alt="Buchcover Wintergeschichten"><b>Winter</b><small>18 Wochen · lang und kurz</small></button>
+  <div class="cv soon"><img src="img/cover-fruehling.jpg" alt="Buchcover Frühlingsgeschichten"><b>Frühling</b><small>Bald erhältlich · ab März</small></div>
+ </div>
+ <h2 class="row">Für die Kleinen</h2>
+ <div class="covers two">
+  <button class="cv" onclick="route('#klein')"><img src="img/cover-klein.jpg" alt="Buchcover Geschichten für die Kleinen"><b>Winter für die Kleinen</b><small>18 Wochen · ab 2½ Jahren</small></button>
+  <button class="cv" onclick="route('#mitmach')"><img src="img/cover-mitmach.jpg" alt="Buchcover Mitmachgeschichten"><b>Mitmachgeschichten</b><small>3 Geschichten · für den Morgenkreis</small></button>
+  <div class="cv soon"><img src="img/cover-klein-herbst.jpg" alt="Buchcover Herbstgeschichten für die Kleinen"><b>Herbst für die Kleinen</b><small>Bald erhältlich · ab 1. Dezember</small></div>
+  <div class="cv soon"><img src="img/cover-klein-fruehling.jpg" alt="Buchcover Frühlingsgeschichten für die Kleinen"><b>Frühling für die Kleinen</b><small>Bald erhältlich · ab März</small></div>
+ </div></div>`;window.scrollTo(0,0)}
+function toc(b){
+ S.view="toc";S.book=b;drawTop();const B=BOOKS[b],L=DATA[b];const nw=(b==="winter"||b==="klein")?nowWeek():-1;
+ let last=null;try{last=JSON.parse(localStorage.getItem("pia-lesen")||"{}")["pos_"+b]}catch(e){}
+ $("#main").innerHTML=`<div class="toc"><div class="head"><img src="${B.cover}" alt=""><div><h1>${esc(B.s)}</h1><p>${esc(B.lead)}</p></div></div>
+ ${(b==="winter"||b==="klein")?`<p class="hint"><b>Tipp:</b> In der App erscheint jede Woche ein neues Kapitel, passend zum Training der Woche. Hier könnt ihr alle Geschichten jederzeit lesen. Wer mit der App übt, liest am schönsten Woche für Woche mit${nw>=0?`, gerade ist <b>Woche ${nw+1}</b> dran`:""}.</p>`:""}
+ ${last!=null&&last>0?`<p style="margin:0 0 12px"><button class="tb on" onclick="route('#${b}-${last+1}')">Weiterlesen bei ${BOOKS[b].unit} ${last+1}</button></p>`:""}
+ <div class="list">${L.map((c,i)=>`<button class="ch" onclick="route('#${b}-${i+1}')"><span class="n">${i+1}</span><span class="tx"><b>${esc(c.t)}</b><small>${esc(c.s)}</small></span>${i===nw?'<span class="now">Diese Woche</span>':""}</button>`).join("")}</div>
+ <p style="text-align:center;margin-top:22px"><button class="tb" onclick="route('#')">Zurück zum Bücherregal</button></p></div>`;window.scrollTo(0,0)}
+
+/* ===== Magisches Geschichtenbuch (wie in der App) ===== */
+S.funken=S.funken||{};
+const MGCORNER='<svg viewBox="0 0 44 44"><path d="M4 40V12C4 7 7 4 12 4h28M10 34c0-12 8-22 22-24M16 16c3 0 5 2 5 5" fill="none" stroke="#E2B862" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="#F6DFA0"/></svg>';
+let AC=null;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.16,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d+.02)}catch(e){}}
+function mgToast(m){const t=document.createElement("div");t.className="mgtoast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function mgSparks(host,x,y,n){for(let i=0;i<n;i++){const p=document.createElement('div');p.className='mgspark';p.style.left=x+'px';p.style.top=y+'px';host.appendChild(p);
+ const a=Math.random()*Math.PI*2,d=90+Math.random()*170;try{p.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.2)`,opacity:0}],{duration:1100+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove()}catch(e){p.remove()}}}
+function mgIntro(){const c=DATA[S.book][S.ch],kz=S.ver==="kurz",body=kz?c.kurz:c.lang,img=(body.match(/src="(img\/[^"]+)"/)||[])[1]||BOOKS[S.book].cover;
+ let o=document.getElementById('mgintro');if(o)o.remove();o=document.createElement('div');o.id='mgintro';
+ let st='';for(let i=0;i<55;i++)st+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*3).toFixed(2)}s;transform:scale(${(.4+Math.random()).toFixed(2)})"></i>`;
+ o.innerHTML=`<div class="mgstars">${st}</div><button class="mgclose" onclick="mgSkip()" aria-label="Schließen">✕</button><div class="mgstage"><div class="mgbook" id="mgbook">
+ <div class="mgbase"></div><div class="mgfirst" id="mgfirst"><div class="mgeye">Woche ${S.ch+1}${kz?' · Mitmachen':' · Für Leseratten'}</div><h2>${esc(c.t)}</h2><img src="${img}" alt=""></div>
+ <div class="mgflip" id="mgf3"></div><div class="mgflip" id="mgf2"></div><div class="mgflip" id="mgf1"></div>
+ <div class="mgcover" id="mgcover"><div class="mgspine"></div><div class="mgframe"></div><div class="mgcorner k1">${MGCORNER}</div><div class="mgcorner k2">${MGCORNER}</div><div class="mgcorner k3">${MGCORNER}</div><div class="mgcorner k4">${MGCORNER}</div>
+ <div class="mgt">Winterwunder<br>im Flüsterwald<small>${kz?'Pias Bewegungsgeschichten':'Pias Geschichten für Leseratten'}</small></div><div class="mgmed"><img src="${img}" alt=""></div><div class="mgw">WOCHE ${S.ch+1}</div></div>
+ </div></div><div class="mghint" id="mghint">Tippe auf das Buch</div>`;
+ document.body.appendChild(o);o.querySelector('#mgbook').onclick=mgOpen}
+function mgSkip(){const o=document.getElementById('mgintro');if(o){o.classList.add('fade');setTimeout(()=>o.remove(),650)}}
+function mgOpen(){const o=document.getElementById('mgintro'),b=document.getElementById('mgbook');if(!o||!b||b.classList.contains('open'))return;
+ const h=document.getElementById('mghint');if(h)h.style.display='none';const r=b.getBoundingClientRect();mgSparks(o.querySelector('.mgstage'),r.left+r.width/2,r.top+r.height/2,40);
+ b.classList.add('open');[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.35),i*160));
+ setTimeout(()=>{const c=document.getElementById('mgcover');if(c)c.style.zIndex=1},1250);
+ ['mgf1','mgf2','mgf3'].forEach((id,i)=>setTimeout(()=>{const f=document.getElementById(id);if(!f)return;f.classList.add('turned');setTimeout(()=>f.style.zIndex=0,700)},1150+i*330));
+ setTimeout(()=>{const f=document.getElementById('mgfirst');if(f)f.classList.add('show')},2300);setTimeout(mgSkip,3900)}
+function mmButtons(html){let i=0;return html.replace(/<aside class="mmx"([^>]*)>([\s\S]*?)<\/div><\/aside>/g,(m,at,inner)=>{const k=S.ch+"-"+(i++),done=!!S.funken[k];
+ return `<aside class="mmx"${at}>${inner}<button class="mmgo2${done?' done':''}" data-mk="${k}" onclick="mgEx(this)">${done?'✓ Geschafft':'▶ Übung jetzt machen'}</button></div></aside>`})}
+let MGT=null;
+function mgEx(btn){const box=btn.closest('.mmx');if(!box)return;const k=btn.dataset.mk;
+ const title=(box.querySelector('b')||{}).textContent||'Mach mit',img=(box.querySelector('img')||{}).src||'',desc=(box.querySelector('p')||{}).textContent||'';
+ beep(1,.01);let t=document.getElementById('mgtimer');if(t)t.remove();t=document.createElement('div');t.id='mgtimer';const C=465;
+ t.innerHTML=`<h3>${esc(title.replace(/^Mach mit:\s*/,''))}</h3>${img?`<img class="mgex" src="${img}" alt="">`:''}<p class="mgdesc">${esc(desc)}</p><div class="mgring"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="rgba(255,255,255,.15)" stroke-width="12" fill="none"/><circle id="mgarc" cx="85" cy="85" r="74" stroke="#F2B34C" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><b id="mgsec">30</b></div><div class="mgcheer" id="mgcheer">Los geht's!</div><button class="mgstop" onclick="mgStop()">Abbrechen</button>`;
+ document.body.appendChild(t);let left=30;const CH={25:"Super, weiter so!",20:"Stark wie Pia!",15:"Halbzeit!",10:"Du schaffst das!",5:"Gleich geschafft!"};
+ clearInterval(MGT);MGT=setInterval(()=>{left--;const s=document.getElementById('mgsec'),a=document.getElementById('mgarc'),c=document.getElementById('mgcheer');if(!s){clearInterval(MGT);return}
+  s.textContent=Math.max(0,left);a.style.strokeDashoffset=C*(1-Math.max(0,left)/30);if(CH[left])c.textContent=CH[left];if(left<=3&&left>0)beep(660,.12);
+  if(left<=0){clearInterval(MGT);c.textContent="Geschafft!";[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.3),i*140));setTimeout(()=>{t.remove();mgFunke(k)},800)}},1000)}
+function mgStop(){clearInterval(MGT);const t=document.getElementById('mgtimer');if(t)t.remove()}
+function funkBadge(){let f=document.getElementById('bkfunk');const on=S.view==="read"&&S.book==="winter"&&S.ver==="kurz";if(!on){if(f)f.remove();return}
+ if(!f){f=document.createElement('div');f.id='bkfunk';f.className='bkfunk';f.title='Geschichtenfunken für Pias Kürbishaus';f.innerHTML='<img src="img/kuerbislicht.jpg" alt=""><span>Funken <b id="bkfcnt"></b></span>';document.body.appendChild(f)}
+ document.getElementById('bkfcnt').textContent=Object.keys(S.funken).length}
+function mgFunke(k){const first=!S.funken[k];if(first){S.funken[k]=1;save()}
+ document.querySelectorAll(`.mmgo2[data-mk="${k}"]`).forEach(b=>{b.classList.add('done');b.innerHTML='✓ Geschafft'});funkBadge();
+ const btn=document.querySelector(`.mmgo2[data-mk="${k}"]`),tgt=document.querySelector('#bkfunk img');
+ const fin=()=>{funkBadge();const fb=document.getElementById('bkfunk');if(fb)fb.classList.add('glow');mgToast(first?"Ein Funke fliegt zu Pias Kürbishaus!":"Super gemacht! Den Funken hast du schon.")};
+ if(!btn||!tgt){fin();return}const r=btn.getBoundingClientRect(),h=tgt.getBoundingClientRect(),f=document.createElement('div');f.className='mgflyer';document.body.appendChild(f);
+ const x0=r.left+r.width/2-9,y0=r.top-9,x1=h.left+h.width/2-9,y1=h.top+h.height/2-9;
+ try{f.animate([{left:x0+'px',top:y0+'px',transform:'scale(.6)'},{left:(x0+x1)/2-60+'px',top:Math.min(y0,y1)-90+'px',transform:'scale(1.5)'},{left:x1+'px',top:y1+'px',transform:'scale(.7)'}],{duration:1300,easing:'cubic-bezier(.4,0,.3,1)'}).onfinish=()=>{f.remove();fin()}}catch(e){f.remove();fin()}}
+function chapterHtml(){
+ const b=S.book,c=DATA[b][S.ch],B=BOOKS[b],n=DATA[b].length;const U=B.unit;
+ const body=b==="winter"?(S.ver==="kurz"?mmButtons(c.kurz):c.lang):c.lang;
+ const next=S.ch<n-1?`Weiter geht es mit <b>${esc(DATA[b][S.ch+1].t)}</b>.`:(b==="herbst"?`Weiter geht es im Winter: <b>Winterwunder im Flüsterwald</b>.`:b==="mitmach"?"Mehr Geschichten und Übungen gibt es kostenlos in der App.":"Bald geht es weiter im Frühling.");
+ return `<p class="kick">${B.kick} ${S.ch+1}</p><h2>${esc(c.t)}</h2><p class="sub">${esc(c.s)}</p>${body}<div class="end">Ende von ${U} ${S.ch+1}<br>${next}</div>`}
+function read(b,ch){
+ S.view="read";S.book=b;S.ch=ch;drawTop();save();
+ $("#main").innerHTML=`<div class="reader"><div class="book"><div class="pagebox" id="pb"><div class="flow noanim" id="flow"></div><button class="tap l" aria-label="Zurückblättern" onclick="tapT(event,-1)"></button><button class="tap r" aria-label="Weiterblättern" onclick="tapT(event,1)"></button></div></div>
+ <div class="nav"><button class="arrow" id="prev" onclick="turn(-1)" aria-label="Zurück">‹</button><span class="pg" id="pg"></span><button class="arrow" id="next" onclick="turn(1)" aria-label="Weiter">›</button></div></div>`;
+ $("#flow").innerHTML=chapterHtml();
+ const imgs=[...$("#flow").querySelectorAll("img")];let left=imgs.length;
+ const done=()=>layout(false);
+ if(!left)done();else imgs.forEach(i=>{if(i.complete){if(--left===0)done()}else i.onload=i.onerror=()=>{if(--left===0)done()}});
+ setTimeout(()=>{if(S.pages<=1)layout(false)},900);
+ swipe();funkBadge();if(b==="winter"&&!S.noIntro)mgIntro();S.noIntro=false;}
+function layout(keep){
+ const pb=$("#pb"),fl=$("#flow");if(!pb||!fl)return;
+ const W=pb.clientWidth,H=pb.clientHeight;const two=W>=900;S.per=two?2:1;pb.classList.toggle("two",two);
+ const pad=two?Math.max(40,W*.05):Math.max(22,W*.07),gap=pad*2;
+ const colW=two?(W-pad*4)/2:(W-pad*2);
+ const frac=keep&&S.pages>1?S.page/S.pages:0;
+ fl.classList.add("noanim");
+ Object.assign(fl.style,{padding:`${pad*.8}px ${pad}px`,columnWidth:colW+"px",columnGap:gap+"px",width:W+"px",height:H+"px"});
+ fl.style.setProperty("--ph",(H-pad*1.6)+"px");
+ fl.style.transform="translateX(0)";
+ const total=Math.round((fl.scrollWidth+gap-pad*2+pad*2)/(colW+gap));
+ S.pages=Math.max(1,Math.ceil((fl.scrollWidth-pad*2+gap)/(colW+gap)));
+ S.step=W;S.colStep=colW+gap;
+ if(S.goEnd){S.page=Math.max(0,(Math.ceil(S.pages/S.per)-1)*S.per);S.goEnd=false}else S.page=keep?Math.min(S.pages-1,Math.floor(frac*S.pages/S.per)*S.per):0;
+ show(false)}
+function show(anim){
+ const fl=$("#flow");fl.classList.toggle("noanim",!anim);
+ fl.style.transform=`translateX(${-(S.page/S.per)*(S.colStep*S.per)}px)`;
+ const n=DATA[S.book].length,last=S.page+S.per>=S.pages;
+ const a=S.page+1,b=Math.min(S.pages,S.page+S.per);
+ $("#pg").textContent=(a===b?`Seite ${a}`:`Seiten ${a}–${b}`)+` von ${S.pages}`;
+ $("#prev").disabled=S.page===0&&S.ch===0;$("#next").disabled=last&&S.ch===n-1}
+function tapT(e,d){try{const b=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains("mmgo2"));if(b){mgEx(b);return}}catch(_){}turn(d)}
+function turn(d){
+ if(S.view!=="read")return;const n=DATA[S.book].length;
+ if(d>0){if(S.page+S.per<S.pages){S.page+=S.per;show(true)}else if(S.ch<n-1){S.noIntro=true;history.pushState(null,"",`#${S.book}-${S.ch+2}`);read(S.book,S.ch+1)}}
+ else{if(S.page>0){S.page-=S.per;show(true)}else if(S.ch>0){S.goEnd=true;S.noIntro=true;history.pushState(null,"",`#${S.book}-${S.ch}`);read(S.book,S.ch-1)}}}
+function setVer(v){S.ver=v;save();drawTop();funkBadge();$("#flow").innerHTML=chapterHtml();const imgs=[...$("#flow").querySelectorAll("img")];let l=imgs.length;if(!l)layout(false);else imgs.forEach(i=>{if(i.complete){if(--l===0)layout(false)}else i.onload=i.onerror=()=>{if(--l===0)layout(false)}})}
+function setFs(d){S.fs=Math.min(26,Math.max(15,S.fs+d));applyTheme();save();layout(true)}
+function swipe(){const pb=$("#pb");let x0=null,y0=0;pb.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ pb.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))turn(dx<0?1:-1);x0=null},{passive:true})}
+document.addEventListener("keydown",e=>{if(S.view!=="read")return;if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();turn(1)}if(e.key==="ArrowLeft"){e.preventDefault();turn(-1)}});
+let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.view==="read")layout(true)},150)});
+function route(h){if(h!==undefined&&h!==location.hash){history.pushState(null,"",h||location.pathname)}const m=(location.hash||"").match(/^#(herbst|winter|klein|mitmach)(?:-(\d+))?$/);
+ {const f=document.getElementById("bkfunk");if(f)f.remove()}if(!m)return shelf();const b=m[1];if(!m[2])return toc(b);const i=Math.min(DATA[b].length,Math.max(1,+m[2]))-1;read(b,i)}
+window.addEventListener("popstate",()=>route());
+applyTheme();
+fetch("buecher.json").then(r=>r.json()).then(d=>{DATA=d;route()}).catch(()=>{$("#main").innerHTML='<p style="text-align:center;padding:40px">Die Bücher konnten gerade nicht geladen werden. Bitte die Seite neu laden.</p>'});
 </script>
 </body>
 </html>
