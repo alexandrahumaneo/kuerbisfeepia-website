@@ -86,6 +86,60 @@ a{color:inherit}
 @media(max-width:560px){.flow p{text-align:left}}
 :focus-visible{outline:3px solid var(--pumpkin);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.flow{transition:none}}
+
+/* ===== Magisches Geschichtenbuch ===== */
+.mgbooks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 14px}
+.mgbooks.one{grid-template-columns:1fr;max-width:240px;margin-left:auto;margin-right:auto}
+.mgpick{border:0;padding:12px 10px 12px;border-radius:18px;cursor:pointer;text-align:center;color:#F6DFA0;
+ background:radial-gradient(120% 90% at 50% 0%,#2B4A72 0%,#152A45 70%,#0D1C30 100%);box-shadow:0 8px 20px rgba(13,28,48,.28);font-family:inherit}
+.mgpick .mgmini{position:relative;width:74%;aspect-ratio:5/7;margin:2px auto 10px;border-radius:3px 9px 9px 3px;
+ background:radial-gradient(130% 90% at 30% 20%,#2F5E8C 0%,#1C3A5E 45%,#10243D 100%);box-shadow:inset 0 0 0 1.5px #E2B862,inset 0 0 0 5px #1C3A5E,inset 0 0 0 6px rgba(226,184,98,.5),0 10px 18px rgba(0,0,0,.45);animation:mgfloat 4s ease-in-out infinite}
+.mgpick:nth-child(2) .mgmini{animation-delay:-2s}
+.mgpick .mgmini img{position:absolute;left:50%;top:50%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #E2B862,0 0 14px rgba(246,200,100,.45)}
+.mgpick b{display:block;font:600 1.05rem/1.2 Georgia,serif;color:#F6DFA0}
+.mgpick small{display:block;margin-top:3px;font-size:.78rem;color:#cfd8e3;line-height:1.3}
+@keyframes mgfloat{50%{transform:translateY(-5px)}}
+#mgintro{position:fixed;inset:0;z-index:260;overflow:hidden;background:radial-gradient(120% 70% at 50% 10%,#2B4A72 0%,#152A45 55%,#0D1C30 100%);transition:opacity .6s}
+#mgintro.fade{opacity:0;pointer-events:none}
+#mgintro .mgstars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:mgtw 3s ease-in-out infinite}
+@keyframes mgtw{50%{opacity:.15}}
+#mgintro .mgclose{position:absolute;left:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:5;border:0;border-radius:12px;width:42px;height:40px;background:rgba(255,255,255,.12);color:#fff;font:700 1rem Outfit,sans-serif;cursor:pointer}
+#mgintro .mgstage{position:absolute;inset:0;perspective:1600px}
+#mgintro .mghint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 46px);text-align:center;color:#F6DFA0;font:600 1.05rem Georgia,serif;animation:mgpulse 2s ease-in-out infinite}
+@keyframes mgpulse{50%{opacity:.45}}
+.mgbook{position:absolute;left:50%;top:47%;width:270px;height:378px;margin:-189px 0 0 -135px;transform-style:preserve-3d;cursor:pointer;animation:mgfloat2 4s ease-in-out infinite;transition:width 1s,height 1s,margin 1s}
+@keyframes mgfloat2{50%{transform:translateY(-8px) rotateX(4deg)}}
+.mgbook.open{animation:none;width:min(90vw,380px);height:min(128vw,540px);margin:calc(min(128vw,540px)/-2) 0 0 calc(min(90vw,380px)/-2);cursor:default}
+.mgbook .mgbase,.mgbook .mgcover,.mgbook .mgflip,.mgbook .mgfirst{position:absolute;inset:0;border-radius:4px 14px 14px 4px;transform-origin:left center;backface-visibility:hidden}
+.mgbook .mgbase{background:#FBF3E2;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 40px rgba(160,120,60,.18)}
+.mgbook .mgbase::before{content:"";position:absolute;right:-6px;top:6px;bottom:6px;width:8px;border-radius:0 6px 6px 0;background:repeating-linear-gradient(90deg,#efe3c8 0 1px,#d9c8a4 1px 2px)}
+.mgbook .mgfirst{background:#FBF3E2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;opacity:0;transition:opacity .5s}
+.mgbook .mgfirst.show{opacity:1}
+.mgfirst .mgeye{font:800 .72rem Outfit,sans-serif;letter-spacing:2px;color:#E8943A;text-transform:uppercase}
+.mgfirst h2{font:600 1.9rem/1.15 Georgia,serif;margin:8px 0 14px;color:#2A3B52}
+.mgfirst img{width:88%;border-radius:12px;box-shadow:0 8px 20px rgba(80,50,10,.18)}
+.mgbook .mgcover{z-index:9;transition:transform 1.3s cubic-bezier(.45,.05,.3,1);background:radial-gradient(130% 90% at 30% 20%,#2F5E8C 0%,#1C3A5E 45%,#10243D 100%);box-shadow:inset 0 0 0 2px #0b1a2c,inset 6px 0 14px rgba(0,0,0,.45),0 26px 50px rgba(0,0,0,.5)}
+.mgbook.open .mgcover{transform:rotateY(-170deg)}
+.mgcover .mgframe{position:absolute;inset:14px;border:2px solid #E2B862;border-radius:4px 10px 10px 4px;box-shadow:inset 0 0 0 6px rgba(226,184,98,.45)}
+.mgcover .mgcorner{position:absolute;width:42px;height:42px}
+.mgcover .mgcorner svg{width:100%;height:100%;display:block}
+.mgcover .k1{left:8px;top:8px}.mgcover .k2{right:8px;top:8px;transform:scaleX(-1)}.mgcover .k3{left:8px;bottom:8px;transform:scaleY(-1)}.mgcover .k4{right:8px;bottom:8px;transform:scale(-1)}
+.mgcover .mgt{position:absolute;left:0;right:0;top:38px;text-align:center;color:#F6DFA0;font:600 1.5rem/1.15 Georgia,serif;text-shadow:0 1px 0 #6b4b14,0 0 18px rgba(246,200,100,.35);padding:0 32px}
+.mgcover .mgt small{display:block;font:italic .88rem Georgia,serif;color:#E2B862;margin-top:6px;letter-spacing:.5px}
+.mgcover .mgmed{position:absolute;left:50%;top:150px;width:140px;height:140px;margin-left:-70px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #E2B862,0 0 0 7px #1C3A5E,0 0 0 8px rgba(226,184,98,.6),0 0 40px rgba(246,200,100,.4)}
+.mgcover .mgmed img{width:100%;height:100%;object-fit:cover}
+.mgcover .mgw{position:absolute;left:0;right:0;bottom:32px;text-align:center;color:#E2B862;font:.82rem Georgia,serif;letter-spacing:2px}
+.mgcover .mgspine{position:absolute;left:0;top:0;bottom:0;width:16px;border-radius:4px 0 0 4px;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.08) 60%,rgba(0,0,0,.2))}
+.mgbook .mgflip{background:linear-gradient(90deg,#efe2c4,#FBF3E2 12%);z-index:8;transition:transform .7s cubic-bezier(.45,.05,.3,1);box-shadow:inset 8px 0 18px rgba(120,90,40,.15)}
+.mgbook .mgflip.turned{transform:rotateY(-172deg)}
+.mgspark{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFE7A8;box-shadow:0 0 10px 3px rgba(255,210,120,.9);pointer-events:none;z-index:20}
+
+.mmgo2{clear:both;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 0;border:0;border-radius:999px;padding:10px 12px;background:#E8943A;color:#fff;font:700 15px Outfit,sans-serif;box-shadow:0 4px 0 #B8661F;cursor:pointer;break-inside:avoid}
+.mmgo2.done{background:#6FA35A;box-shadow:0 4px 0 #4C7A3B}
+.bkfunk{position:fixed;right:12px;bottom:14px;z-index:50;display:flex;align-items:center;gap:6px;background:#1C3A5E;border-radius:999px;padding:3px 12px 3px 3px;color:#F6DFA0;font:700 14px Outfit,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.bkfunk img{width:34px;height:34px;border-radius:50%;object-fit:cover;filter:saturate(.7) brightness(.85);transition:filter .6s,box-shadow .6s}
+.bkfunk.glow img{filter:saturate(1.1) brightness(1.08);box-shadow:0 0 0 3px rgba(246,223,160,.6),0 0 26px 8px rgba(246,200,100,.75)}
+.mgtoast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#FBF3E2;color:#3A2E22;border-radius:14px;padding:10px 16px;font:700 14px Outfit,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:400;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -100,8 +154,8 @@ const BOOKS={
 const APP="https://app.kuerbisfeepia.de/";
 let DATA=null;
 const S={view:"shelf",book:null,ch:0,page:0,pages:1,per:1,ver:"lang",fs:19,night:false,goEnd:false};
-try{const o=JSON.parse(localStorage.getItem("pia-lesen")||"{}");Object.assign(S,{ver:o.ver||"lang",fs:o.fs||19,night:!!o.night})}catch(e){}
-function save(){try{localStorage.setItem("pia-lesen",JSON.stringify({ver:S.ver,fs:S.fs,night:S.night,["pos_"+S.book]:S.ch}))}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem("pia-lesen")||"{}");Object.assign(S,{ver:o.ver||"lang",fs:o.fs||19,night:!!o.night,funken:o.funken||{}})}catch(e){}
+function save(){try{localStorage.setItem("pia-lesen",JSON.stringify({ver:S.ver,fs:S.fs,night:S.night,funken:S.funken||{},["pos_"+S.book]:S.ch}))}catch(e){}}
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function nowWeek(){if(!DATA)return -1;const t=new Date();let k=-1;DATA.winter.forEach((w,i)=>{const [y,m,d]=w.from.split("-").map(Number);if(t>=new Date(y,m-1,d))k=i});return k}
@@ -111,7 +165,7 @@ function drawTop(){
  if(S.view==="read"){
   const b=S.book;
   $("#top").innerHTML=`<button class="tb" onclick="route('#${b}')" aria-label="Inhalt">Inhalt</button><span class="ttl" style="margin-right:auto">${esc(BOOKS[b].t)}</span>
-  ${b==="winter"?`<div class="seg" role="group" aria-label="Fassung"><button class="${S.ver==="lang"?"on":""}" onclick="setVer('lang')">Lang</button><button class="${S.ver==="kurz"?"on":""}" onclick="setVer('kurz')">Kurz</button></div>`:""}
+  ${b==="winter"?`<div class="seg" role="group" aria-label="Fassung"><button class="${S.ver==="lang"?"on":""}" onclick="setVer('lang')">Leseratten</button><button class="${S.ver==="kurz"?"on":""}" onclick="setVer('kurz')">Mitmachen</button></div>`:""}
   <button class="tb fsz" onclick="setFs(-1)" aria-label="Schrift kleiner">A−</button><button class="tb fsz" onclick="setFs(1)" aria-label="Schrift größer">A+</button>
   <button class="tb ${S.night?"on":""}" onclick="S.night=!S.night;applyTheme();save();drawTop();layout(true)" aria-label="Nachtmodus">Nacht</button>`;
  } else $("#top").innerHTML=home+`<a class="tb" href="${APP}" style="text-decoration:none">Zur App</a>`;
@@ -142,21 +196,68 @@ function toc(b){
  ${last!=null&&last>0?`<p style="margin:0 0 12px"><button class="tb on" onclick="route('#${b}-${last+1}')">Weiterlesen bei ${BOOKS[b].unit} ${last+1}</button></p>`:""}
  <div class="list">${L.map((c,i)=>`<button class="ch" onclick="route('#${b}-${i+1}')"><span class="n">${i+1}</span><span class="tx"><b>${esc(c.t)}</b><small>${esc(c.s)}</small></span>${i===nw?'<span class="now">Diese Woche</span>':""}</button>`).join("")}</div>
  <p style="text-align:center;margin-top:22px"><button class="tb" onclick="route('#')">Zurück zum Bücherregal</button></p></div>`;window.scrollTo(0,0)}
+
+/* ===== Magisches Geschichtenbuch (wie in der App) ===== */
+S.funken=S.funken||{};
+const MGCORNER='<svg viewBox="0 0 44 44"><path d="M4 40V12C4 7 7 4 12 4h28M10 34c0-12 8-22 22-24M16 16c3 0 5 2 5 5" fill="none" stroke="#E2B862" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="#F6DFA0"/></svg>';
+let AC=null;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.16,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d+.02)}catch(e){}}
+function mgToast(m){const t=document.createElement("div");t.className="mgtoast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function mgSparks(host,x,y,n){for(let i=0;i<n;i++){const p=document.createElement('div');p.className='mgspark';p.style.left=x+'px';p.style.top=y+'px';host.appendChild(p);
+ const a=Math.random()*Math.PI*2,d=90+Math.random()*170;try{p.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.2)`,opacity:0}],{duration:1100+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove()}catch(e){p.remove()}}}
+function mgIntro(){const c=DATA[S.book][S.ch],kz=S.ver==="kurz",body=kz?c.kurz:c.lang,img=(body.match(/src="(img\/[^"]+)"/)||[])[1]||BOOKS[S.book].cover;
+ let o=document.getElementById('mgintro');if(o)o.remove();o=document.createElement('div');o.id='mgintro';
+ let st='';for(let i=0;i<55;i++)st+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*3).toFixed(2)}s;transform:scale(${(.4+Math.random()).toFixed(2)})"></i>`;
+ o.innerHTML=`<div class="mgstars">${st}</div><button class="mgclose" onclick="mgSkip()" aria-label="Schließen">✕</button><div class="mgstage"><div class="mgbook" id="mgbook">
+ <div class="mgbase"></div><div class="mgfirst" id="mgfirst"><div class="mgeye">Woche ${S.ch+1}${kz?' · Mitmachen':' · Für Leseratten'}</div><h2>${esc(c.t)}</h2><img src="${img}" alt=""></div>
+ <div class="mgflip" id="mgf3"></div><div class="mgflip" id="mgf2"></div><div class="mgflip" id="mgf1"></div>
+ <div class="mgcover" id="mgcover"><div class="mgspine"></div><div class="mgframe"></div><div class="mgcorner k1">${MGCORNER}</div><div class="mgcorner k2">${MGCORNER}</div><div class="mgcorner k3">${MGCORNER}</div><div class="mgcorner k4">${MGCORNER}</div>
+ <div class="mgt">Winterwunder<br>im Flüsterwald<small>${kz?'Pias Bewegungsgeschichten':'Pias Geschichten für Leseratten'}</small></div><div class="mgmed"><img src="${img}" alt=""></div><div class="mgw">WOCHE ${S.ch+1}</div></div>
+ </div></div><div class="mghint" id="mghint">Tippe auf das Buch</div>`;
+ document.body.appendChild(o);o.querySelector('#mgbook').onclick=mgOpen}
+function mgSkip(){const o=document.getElementById('mgintro');if(o){o.classList.add('fade');setTimeout(()=>o.remove(),650)}}
+function mgOpen(){const o=document.getElementById('mgintro'),b=document.getElementById('mgbook');if(!o||!b||b.classList.contains('open'))return;
+ const h=document.getElementById('mghint');if(h)h.style.display='none';const r=b.getBoundingClientRect();mgSparks(o.querySelector('.mgstage'),r.left+r.width/2,r.top+r.height/2,40);
+ b.classList.add('open');[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.35),i*160));
+ setTimeout(()=>{const c=document.getElementById('mgcover');if(c)c.style.zIndex=1},1250);
+ ['mgf1','mgf2','mgf3'].forEach((id,i)=>setTimeout(()=>{const f=document.getElementById(id);if(!f)return;f.classList.add('turned');setTimeout(()=>f.style.zIndex=0,700)},1150+i*330));
+ setTimeout(()=>{const f=document.getElementById('mgfirst');if(f)f.classList.add('show')},2300);setTimeout(mgSkip,3900)}
+function mmButtons(html){let i=0;return html.replace(/<aside class="mmx"([^>]*)>([\s\S]*?)<\/div><\/aside>/g,(m,at,inner)=>{const k=S.ch+"-"+(i++),done=!!S.funken[k];
+ return `<aside class="mmx"${at}>${inner}<button class="mmgo2${done?' done':''}" data-mk="${k}" onclick="mgEx(this)">${done?'✓ Geschafft':'▶ Übung jetzt machen'}</button></div></aside>`})}
+let MGT=null;
+function mgEx(btn){const box=btn.closest('.mmx');if(!box)return;const k=btn.dataset.mk;
+ const title=(box.querySelector('b')||{}).textContent||'Mach mit',img=(box.querySelector('img')||{}).src||'',desc=(box.querySelector('p')||{}).textContent||'';
+ beep(1,.01);let t=document.getElementById('mgtimer');if(t)t.remove();t=document.createElement('div');t.id='mgtimer';const C=465;
+ t.innerHTML=`<h3>${esc(title.replace(/^Mach mit:\s*/,''))}</h3>${img?`<img class="mgex" src="${img}" alt="">`:''}<p class="mgdesc">${esc(desc)}</p><div class="mgring"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="rgba(255,255,255,.15)" stroke-width="12" fill="none"/><circle id="mgarc" cx="85" cy="85" r="74" stroke="#F2B34C" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><b id="mgsec">30</b></div><div class="mgcheer" id="mgcheer">Los geht's!</div><button class="mgstop" onclick="mgStop()">Abbrechen</button>`;
+ document.body.appendChild(t);let left=30;const CH={25:"Super, weiter so!",20:"Stark wie Pia!",15:"Halbzeit!",10:"Du schaffst das!",5:"Gleich geschafft!"};
+ clearInterval(MGT);MGT=setInterval(()=>{left--;const s=document.getElementById('mgsec'),a=document.getElementById('mgarc'),c=document.getElementById('mgcheer');if(!s){clearInterval(MGT);return}
+  s.textContent=Math.max(0,left);a.style.strokeDashoffset=C*(1-Math.max(0,left)/30);if(CH[left])c.textContent=CH[left];if(left<=3&&left>0)beep(660,.12);
+  if(left<=0){clearInterval(MGT);c.textContent="Geschafft!";[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.3),i*140));setTimeout(()=>{t.remove();mgFunke(k)},800)}},1000)}
+function mgStop(){clearInterval(MGT);const t=document.getElementById('mgtimer');if(t)t.remove()}
+function funkBadge(){let f=document.getElementById('bkfunk');const on=S.view==="read"&&S.book==="winter"&&S.ver==="kurz";if(!on){if(f)f.remove();return}
+ if(!f){f=document.createElement('div');f.id='bkfunk';f.className='bkfunk';f.title='Geschichtenfunken für Pias Kürbishaus';f.innerHTML='<img src="img/kuerbislicht.jpg" alt=""><span>Funken <b id="bkfcnt"></b></span>';document.body.appendChild(f)}
+ document.getElementById('bkfcnt').textContent=Object.keys(S.funken).length}
+function mgFunke(k){const first=!S.funken[k];if(first){S.funken[k]=1;save()}
+ document.querySelectorAll(`.mmgo2[data-mk="${k}"]`).forEach(b=>{b.classList.add('done');b.innerHTML='✓ Geschafft'});funkBadge();
+ const btn=document.querySelector(`.mmgo2[data-mk="${k}"]`),tgt=document.querySelector('#bkfunk img');
+ const fin=()=>{funkBadge();const fb=document.getElementById('bkfunk');if(fb)fb.classList.add('glow');mgToast(first?"Ein Funke fliegt zu Pias Kürbishaus!":"Super gemacht! Den Funken hast du schon.")};
+ if(!btn||!tgt){fin();return}const r=btn.getBoundingClientRect(),h=tgt.getBoundingClientRect(),f=document.createElement('div');f.className='mgflyer';document.body.appendChild(f);
+ const x0=r.left+r.width/2-9,y0=r.top-9,x1=h.left+h.width/2-9,y1=h.top+h.height/2-9;
+ try{f.animate([{left:x0+'px',top:y0+'px',transform:'scale(.6)'},{left:(x0+x1)/2-60+'px',top:Math.min(y0,y1)-90+'px',transform:'scale(1.5)'},{left:x1+'px',top:y1+'px',transform:'scale(.7)'}],{duration:1300,easing:'cubic-bezier(.4,0,.3,1)'}).onfinish=()=>{f.remove();fin()}}catch(e){f.remove();fin()}}
 function chapterHtml(){
  const b=S.book,c=DATA[b][S.ch],B=BOOKS[b],n=DATA[b].length;const U=B.unit;
- const body=b==="winter"?(S.ver==="kurz"?c.kurz:c.lang):c.lang;
+ const body=b==="winter"?(S.ver==="kurz"?mmButtons(c.kurz):c.lang):c.lang;
  const next=S.ch<n-1?`Weiter geht es mit <b>${esc(DATA[b][S.ch+1].t)}</b>.`:(b==="herbst"?`Weiter geht es im Winter: <b>Winterwunder im Flüsterwald</b>.`:b==="mitmach"?"Mehr Geschichten und Übungen gibt es kostenlos in der App.":"Bald geht es weiter im Frühling.");
  return `<p class="kick">${B.kick} ${S.ch+1}</p><h2>${esc(c.t)}</h2><p class="sub">${esc(c.s)}</p>${body}<div class="end">Ende von ${U} ${S.ch+1}<br>${next}</div>`}
 function read(b,ch){
  S.view="read";S.book=b;S.ch=ch;drawTop();save();
- $("#main").innerHTML=`<div class="reader"><div class="book"><div class="pagebox" id="pb"><div class="flow noanim" id="flow"></div><button class="tap l" aria-label="Zurückblättern" onclick="turn(-1)"></button><button class="tap r" aria-label="Weiterblättern" onclick="turn(1)"></button></div></div>
+ $("#main").innerHTML=`<div class="reader"><div class="book"><div class="pagebox" id="pb"><div class="flow noanim" id="flow"></div><button class="tap l" aria-label="Zurückblättern" onclick="tapT(event,-1)"></button><button class="tap r" aria-label="Weiterblättern" onclick="tapT(event,1)"></button></div></div>
  <div class="nav"><button class="arrow" id="prev" onclick="turn(-1)" aria-label="Zurück">‹</button><span class="pg" id="pg"></span><button class="arrow" id="next" onclick="turn(1)" aria-label="Weiter">›</button></div></div>`;
  $("#flow").innerHTML=chapterHtml();
  const imgs=[...$("#flow").querySelectorAll("img")];let left=imgs.length;
  const done=()=>layout(false);
  if(!left)done();else imgs.forEach(i=>{if(i.complete){if(--left===0)done()}else i.onload=i.onerror=()=>{if(--left===0)done()}});
  setTimeout(()=>{if(S.pages<=1)layout(false)},900);
- swipe();}
+ swipe();funkBadge();if(b==="winter"&&!S.noIntro)mgIntro();S.noIntro=false;}
 function layout(keep){
  const pb=$("#pb"),fl=$("#flow");if(!pb||!fl)return;
  const W=pb.clientWidth,H=pb.clientHeight;const two=W>=900;S.per=two?2:1;pb.classList.toggle("two",two);
@@ -179,18 +280,19 @@ function show(anim){
  const a=S.page+1,b=Math.min(S.pages,S.page+S.per);
  $("#pg").textContent=(a===b?`Seite ${a}`:`Seiten ${a}–${b}`)+` von ${S.pages}`;
  $("#prev").disabled=S.page===0&&S.ch===0;$("#next").disabled=last&&S.ch===n-1}
+function tapT(e,d){try{const b=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains("mmgo2"));if(b){mgEx(b);return}}catch(_){}turn(d)}
 function turn(d){
  if(S.view!=="read")return;const n=DATA[S.book].length;
- if(d>0){if(S.page+S.per<S.pages){S.page+=S.per;show(true)}else if(S.ch<n-1){history.pushState(null,"",`#${S.book}-${S.ch+2}`);read(S.book,S.ch+1)}}
- else{if(S.page>0){S.page-=S.per;show(true)}else if(S.ch>0){S.goEnd=true;history.pushState(null,"",`#${S.book}-${S.ch}`);read(S.book,S.ch-1)}}}
-function setVer(v){S.ver=v;save();drawTop();$("#flow").innerHTML=chapterHtml();const imgs=[...$("#flow").querySelectorAll("img")];let l=imgs.length;if(!l)layout(false);else imgs.forEach(i=>{if(i.complete){if(--l===0)layout(false)}else i.onload=i.onerror=()=>{if(--l===0)layout(false)}})}
+ if(d>0){if(S.page+S.per<S.pages){S.page+=S.per;show(true)}else if(S.ch<n-1){S.noIntro=true;history.pushState(null,"",`#${S.book}-${S.ch+2}`);read(S.book,S.ch+1)}}
+ else{if(S.page>0){S.page-=S.per;show(true)}else if(S.ch>0){S.goEnd=true;S.noIntro=true;history.pushState(null,"",`#${S.book}-${S.ch}`);read(S.book,S.ch-1)}}}
+function setVer(v){S.ver=v;save();drawTop();funkBadge();$("#flow").innerHTML=chapterHtml();const imgs=[...$("#flow").querySelectorAll("img")];let l=imgs.length;if(!l)layout(false);else imgs.forEach(i=>{if(i.complete){if(--l===0)layout(false)}else i.onload=i.onerror=()=>{if(--l===0)layout(false)}})}
 function setFs(d){S.fs=Math.min(26,Math.max(15,S.fs+d));applyTheme();save();layout(true)}
 function swipe(){const pb=$("#pb");let x0=null,y0=0;pb.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  pb.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))turn(dx<0?1:-1);x0=null},{passive:true})}
 document.addEventListener("keydown",e=>{if(S.view!=="read")return;if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();turn(1)}if(e.key==="ArrowLeft"){e.preventDefault();turn(-1)}});
 let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S.view==="read")layout(true)},150)});
 function route(h){if(h!==undefined&&h!==location.hash){history.pushState(null,"",h||location.pathname)}const m=(location.hash||"").match(/^#(herbst|winter|klein|mitmach)(?:-(\d+))?$/);
- if(!m)return shelf();const b=m[1];if(!m[2])return toc(b);const i=Math.min(DATA[b].length,Math.max(1,+m[2]))-1;read(b,i)}
+ {const f=document.getElementById("bkfunk");if(f)f.remove()}if(!m)return shelf();const b=m[1];if(!m[2])return toc(b);const i=Math.min(DATA[b].length,Math.max(1,+m[2]))-1;read(b,i)}
 window.addEventListener("popstate",()=>route());
 applyTheme();
 fetch("buecher.json").then(r=>r.json()).then(d=>{DATA=d;route()}).catch(()=>{$("#main").innerHTML='<p style="text-align:center;padding:40px">Die Bücher konnten gerade nicht geladen werden. Bitte die Seite neu laden.</p>'});
